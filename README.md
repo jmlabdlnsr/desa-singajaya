@@ -21,6 +21,70 @@ Laravel is a web application framework with expressive, elegant syntax. We belie
 
 Laravel is accessible, powerful, and provides tools required for large, robust applications.
 
+## Struktur Proyek
+
+```text
+Masyarakat                         Perangkat desa
+    │                                   │
+    ▼                                   ▼
+Website publik                    Dashboard admin
+resources/views/public/           resources/views/admin/
+    └───────────────┬───────────────────┘
+                    ▼
+             Aplikasi Laravel
+       routes / controllers / middleware
+                    │
+                    ▼
+            Models dan migrations
+                    │
+                    ▼
+           Database aplikasi
+```
+
+```text
+app/
+└── Http/
+    ├── Controllers/
+    │   ├── Admin/       # Dashboard dan pengelolaan akun admin
+    │   ├── Public/      # Halaman yang dapat diakses publik
+    │   └── AuthController.php
+    └── Middleware/      # Proteksi role admin
+
+resources/
+└── views/
+    ├── layouts/         # Layout bersama untuk publik dan admin
+    ├── public/          # Halaman publik
+    ├── admin/           # Dashboard dan halaman pengelolaan admin
+    └── auth/            # Halaman autentikasi
+
+routes/
+└── web.php
+
+database/
+├── migrations/
+├── factories/
+└── seeders/
+```
+
+Modul konten seperti berita dan galeri belum dibuat; tambahkan controller,
+model, migration, dan view di area yang sesuai saat fiturnya mulai dikerjakan.
+Saat ini database lokal menggunakan SQLite (`database/database.sqlite`).
+MySQL dapat digunakan nanti untuk deployment dengan mengatur variabel `DB_*`
+di `.env`; kredensial tidak disimpan di repository.
+
+### Membuat Akun Administrator
+
+Seeder tidak membuat akun admin dengan password bawaan. Buat atau reset akun
+administrator secara interaktif dengan:
+
+```bash
+php artisan admin:create
+```
+
+Password dimasukkan tanpa ditampilkan dan wajib dikonfirmasi serta memiliki
+panjang minimal 12 karakter. Gunakan password acak yang unik; jangan membagikan
+atau menyimpan password di repository.
+
 ## Learning Laravel
 
 Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.

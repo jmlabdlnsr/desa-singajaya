@@ -15,11 +15,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::where('role', 'user')->update(['role' => 'public']);
+        User::where('email', 'user@desasingajaya.id')->delete();
     }
 }
