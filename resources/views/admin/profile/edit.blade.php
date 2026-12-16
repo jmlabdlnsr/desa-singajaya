@@ -62,7 +62,7 @@
                 </div>
                 <div class="col-span-full">
                     <h2 class="mb-1 text-xl text-[#26352b]">Statistik Desa</h2>
-                    <p class="mt-0 text-sm text-[#7e8981]">Data ini ditampilkan pada bagian hero halaman beranda.</p>
+                    <p class="mt-0 text-sm text-[#7e8981]">Data ini ditampilkan di halaman Beranda, Profil Desa, dan Wilayah.</p>
                 </div>
                 <div class="grid gap-2">
                     <label class="text-[13px] font-semibold text-[#47544b]" for="area_hectares">Luas Wilayah (hektare)</label>

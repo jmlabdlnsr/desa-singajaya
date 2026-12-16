@@ -135,6 +135,50 @@ class AdminTest extends TestCase
             ->assertNotFound();
     }
 
+    public function test_public_news_can_be_searched_by_title_and_content(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        Post::create([
+            'author_id' => $admin->id,
+            'title' => 'Panen Manggis Desa',
+            'slug' => 'panen-manggis-desa',
+            'excerpt' => 'Kabar hasil panen warga.',
+            'content' => 'Kegiatan perkebunan manggis berlangsung di desa.',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+        Post::create([
+            'author_id' => $admin->id,
+            'title' => 'Gotong Royong Warga',
+            'slug' => 'gotong-royong-warga',
+            'content' => 'Warga membersihkan lingkungan desa.',
+            'status' => 'published',
+            'published_at' => now(),
+        ]);
+        Post::create([
+            'author_id' => $admin->id,
+            'title' => 'Manggis Rahasia',
+            'slug' => 'manggis-rahasia',
+            'content' => 'Berita yang masih berupa draf.',
+            'status' => 'draft',
+            'published_at' => null,
+        ]);
+
+        $this->get('/berita?q=manggis')
+            ->assertOk()
+            ->assertSee('Panen Manggis Desa')
+            ->assertDontSee('Gotong Royong Warga')
+            ->assertDontSee('Manggis Rahasia')
+            ->assertSee('name="q"', false)
+            ->assertSee('value="manggis"', false);
+
+        $this->get('/berita?q=perkebunan')
+            ->assertOk()
+            ->assertSee('Panen Manggis Desa')
+            ->assertDontSee('Gotong Royong Warga');
+    }
+
     public function test_admin_can_create_and_publish_announcement_without_a_public_page(): void
     {
         $admin = User::factory()->create(['role' => 'admin']);
@@ -279,6 +323,10 @@ class AdminTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('Selamat Datang di')
+            ->assertSee('± 531,26 ha')
+            ->assertSee('5 dusun')
+            ->assertSee('5.405 jiwa')
+            ->assertSee('1.989 KK')
             ->assertSee('Wilujeng Sumping, Warga Desa Singajaya')
             ->assertSee('Assalamu’alaikum warahmatullahi wabarakatuh.')
             ->assertSee('Luas Wilayah')
@@ -308,10 +356,25 @@ class AdminTest extends TestCase
             ->assertOk()
             ->assertSee('Foto Ringkasan')
             ->assertSee('Dokumentasi kegiatan dan keindahan Desa Singajaya.');
-        $this->get('/wilayah')->assertOk()->assertSee('Wilayah Administratif');
+        $this->get('/wilayah')
+            ->assertOk()
+            ->assertSee('Wilayah Administratif')
+            ->assertSee('± 531,26 ha')
+            ->assertSee('5.405 jiwa')
+            ->assertSee('1.989 KK');
         $this->get('/profil-desa')
             ->assertOk()
-            ->assertSee('Mengenal lebih dekat Desa Singajaya.');
+            ->assertSee('Mengenal lebih dekat Desa Singajaya.')
+            ->assertSee('href="#profile-section-sejarah"', false)
+            ->assertSee('id="profile-section-sarana"', false)
+            ->assertSee('berdiri pada tahun 1980')
+            ->assertSee('531,26 ha')
+            ->assertSee('Tarunajaya')
+            ->assertSee('5.405')
+            ->assertSee('1.989')
+            ->assertSee('Desa Sirnajaya, Kecamatan Sukaraja')
+            ->assertSee('Karya Mukti')
+            ->assertSee('Produksi opak');
     }
 
     public function test_admin_can_update_village_profile(): void
@@ -327,10 +390,10 @@ class AdminTest extends TestCase
                 'address' => 'Kantor Desa Singajaya',
                 'map_url' => 'https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9',
                 'service_hours' => "Senin-Jumat\n08.00-15.00",
-                'area_hectares' => '1558',
-                'hamlet_count' => '3',
-                'population_count' => '3287',
-                'family_count' => '832',
+                'area_hectares' => '531.26',
+                'hamlet_count' => '5',
+                'population_count' => '5405',
+                'family_count' => '1989',
                 'history' => 'Desa ini berdiri sejak lama.',
                 'vision' => 'Desa mandiri dan sejahtera.',
                 'mission' => "Meningkatkan pelayanan\nMemajukan ekonomi warga",
@@ -344,10 +407,10 @@ class AdminTest extends TestCase
             'address' => 'Kantor Desa Singajaya',
             'map_url' => 'https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9',
             'service_hours' => "Senin-Jumat\n08.00-15.00",
-            'area_hectares' => 1558,
-            'hamlet_count' => 3,
-            'population_count' => 3287,
-            'family_count' => 832,
+            'area_hectares' => 531.26,
+            'hamlet_count' => 5,
+            'population_count' => 5405,
+            'family_count' => 1989,
         ]);
 
         $this->get('/profil-desa')
@@ -355,11 +418,16 @@ class AdminTest extends TestCase
             ->assertSee('aria-label="Breadcrumb"', false)
             ->assertSee('aria-current="page"', false)
             ->assertSee('Profil Desa')
+            ->assertSee('Sejarah Desa')
+            ->assertSee('berdiri pada tahun 1980')
+            ->assertSee('Visi dan Misi')
+            ->assertSee('Visi Desa Singajaya')
+            ->assertDontSee('Visi 2027')
+            ->assertSee('Potensi Unggulan')
+            ->assertSee('Salah satu hasil alam lokal yang menjadi potensi unggulan desa.')
+            ->assertSee('Olahan pangan yang menjadi salah satu potensi usaha masyarakat.')
+            ->assertSee('Bagian dari kekayaan budaya masyarakat Desa Singajaya.')
             ->assertDontSee('Identitas Desa')
-            ->assertDontSee('Sejarah Desa')
-            ->assertDontSee('Visi & Misi')
-            ->assertDontSee('Kondisi Geografis')
-            ->assertDontSee('Potensi Desa')
             ->assertDontSee('Desa mandiri dan sejahtera.');
 
         $this->get('/kontak')
@@ -374,17 +442,17 @@ class AdminTest extends TestCase
             ->assertSee('Desa Harmoni')
             ->assertSee('Informasi Layanan Desa')
             ->assertSee('Kantor Desa Singajaya')
-            ->assertSee('± 1.558 ha')
-            ->assertSee('3 dusun')
-            ->assertSee('3.287 jiwa')
-            ->assertSee('832 KK');
+            ->assertSee('± 531,26 ha')
+            ->assertSee('5 dusun')
+            ->assertSee('5.405 jiwa')
+            ->assertSee('1.989 KK');
 
         $this->get('/wilayah')
             ->assertOk()
             ->assertSee('Informasi wilayah administratif dan data Desa Harmoni.')
             ->assertSee('Wilayah Administratif')
-            ->assertSee('± 1.558 ha')
-            ->assertSee('3.287 jiwa');
+            ->assertSee('± 531,26 ha')
+            ->assertSee('5.405 jiwa');
     }
 
     public function test_admin_can_save_headman_greeting_and_photo_for_homepage(): void
@@ -395,10 +463,10 @@ class AdminTest extends TestCase
         $this->actingAs($admin)
             ->put('/admin/profil-desa', [
                 'name' => 'Desa Singajaya',
-                'area_hectares' => '1558',
-                'hamlet_count' => '3',
-                'population_count' => '3287',
-                'family_count' => '832',
+                'area_hectares' => '531.26',
+                'hamlet_count' => '5',
+                'population_count' => '5405',
+                'family_count' => '1989',
                 'headman_name' => 'Budi Santoso',
                 'headman_position' => 'Kepala Desa',
                 'headman_period' => '2023-2029',

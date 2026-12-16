@@ -37,6 +37,10 @@ class AppServiceProvider extends ServiceProvider
                     'address' => 'Dummy dulu',
                     'map_url' => 'https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9',
                     'service_hours' => 'Dummy dulu',
+                    'area_hectares' => 531.26,
+                    'hamlet_count' => 5,
+                    'population_count' => 5405,
+                    'family_count' => 1989,
                 ]);
             }
 

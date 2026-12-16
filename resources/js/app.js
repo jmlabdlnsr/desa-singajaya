@@ -66,3 +66,55 @@ if (mapContainer) {
         window.addEventListener('load', () => window.setTimeout(loadMap, 300), { once: true });
     }
 }
+
+const profileNavigation = document.querySelector('[data-profile-navigation]');
+
+if (profileNavigation) {
+    const links = Array.from(profileNavigation.querySelectorAll('a[href^="#profile-section-"]'));
+    const sections = links
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter((section) => section instanceof HTMLElement);
+
+    const setCurrentSection = (section) => {
+        links.forEach((link) => {
+            const isCurrent = link.hash === `#${section.id}`;
+
+            link.classList.toggle('bg-[#eaf4eb]', isCurrent);
+            link.classList.toggle('font-semibold', isCurrent);
+            link.classList.toggle('text-[#176238]', isCurrent);
+            link.classList.toggle('text-[#59645d]', !isCurrent);
+            link.classList.toggle('hover:bg-[#f4f7f4]', !isCurrent);
+            link.classList.toggle('hover:text-[#176238]', !isCurrent);
+
+            if (isCurrent) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    };
+
+    links.forEach((link) => {
+        link.addEventListener('click', () => {
+            const section = document.querySelector(link.getAttribute('href'));
+
+            if (section instanceof HTMLElement) {
+                setCurrentSection(section);
+            }
+        });
+    });
+
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+            const visibleSections = entries
+                .filter((entry) => entry.isIntersecting)
+                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+            if (visibleSections.length > 0) {
+                setCurrentSection(visibleSections[0].target);
+            }
+        }, { rootMargin: '-35% 0px -55% 0px' });
+
+        sections.forEach((section) => observer.observe(section));
+    }
+}

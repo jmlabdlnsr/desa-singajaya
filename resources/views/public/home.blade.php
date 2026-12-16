@@ -30,7 +30,7 @@
                         </svg>
                     </span>
                     <span class="grid min-w-0 gap-1">
-                        <strong class="whitespace-nowrap text-[clamp(0.875rem,1.6vw,1.375rem)] font-bold leading-[1.15] text-[#17432a]">± {{ number_format((float) $profile->area_hectares, 0, ',', '.') }} ha</strong>
+                        <strong class="whitespace-nowrap text-[clamp(0.875rem,1.6vw,1.375rem)] font-bold leading-[1.15] text-[#17432a]">± {{ $profile->formattedAreaHectares() }} ha</strong>
                         <span class="text-[clamp(0.6875rem,1.1vw,0.875rem)] leading-[1.3] text-[#7a8490]">Luas Wilayah</span>
                     </span>
                 </div>

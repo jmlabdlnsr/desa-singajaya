@@ -20,7 +20,7 @@
             <div class="rounded-xl border border-[#e2e8e3] bg-white p-5 max-[640px]:p-4">
                 <dt class="text-sm text-[#667269]">Luas Wilayah</dt>
                 <dd class="mb-0 mt-2 text-xl font-bold text-[#17432a]">
-                    {{ $profile->area_hectares !== null ? '± ' . number_format((float) $profile->area_hectares, 0, ',', '.') . ' ha' : 'Belum diisi' }}
+                    {{ $profile->area_hectares !== null ? '± ' . $profile->formattedAreaHectares() . ' ha' : 'Belum diisi' }}
                 </dd>
             </div>
             <div class="rounded-xl border border-[#e2e8e3] bg-white p-5 max-[640px]:p-4">
