@@ -2,11 +2,14 @@
 
 namespace Tests\Feature;
 
-// use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
+    use RefreshDatabase;
+
     /**
      * A basic test example.
      */
@@ -14,6 +17,49 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response
+            ->assertOk()
+            ->assertSee('Berita Terbaru')
+            ->assertSee('Informasi Layanan Desa')
+            ->assertSee('Peta Lokasi Desa')
+            ->assertSee('Peta lokasi sedang dimuat...')
+            ->assertDontSee('<iframe', false)
+            ->assertSee('Dummy dulu')
+            ->assertSee('Belum ada berita terbaru.')
+            ->assertDontSee('Pengumuman Terbaru')
+            ->assertDontSee('Belum ada pengumuman terbaru.');
+    }
+
+    public function test_contact_page_displays_village_contact_information(): void
+    {
+        $response = $this->get('/kontak');
+
+        $response
+            ->assertOk()
+            ->assertSee('Kontak Desa Singajaya')
+            ->assertSee('Alamat kantor, lokasi peta, dan jam pelayanan Desa Singajaya.')
+            ->assertSee('Alamat Kantor Desa')
+            ->assertSee('Jam Pelayanan')
+            ->assertSee('Dummy dulu')
+            ->assertSee('Peta Lokasi')
+            ->assertSee('https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9')
+            ->assertSee('Wilayah Administratif')
+            ->assertSee('Kabupaten Tasikmalaya');
+    }
+
+    public function test_homepage_loads_village_profile_once_per_request(): void
+    {
+        $this->get('/')->assertOk();
+
+        $profileQueries = 0;
+        DB::listen(function ($query) use (&$profileQueries): void {
+            if (str_contains($query->sql, 'village_profiles')) {
+                $profileQueries++;
+            }
+        });
+
+        $this->get('/')->assertOk();
+
+        $this->assertSame(1, $profileQueries);
     }
 }

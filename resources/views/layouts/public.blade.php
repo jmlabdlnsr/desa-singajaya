@@ -1,86 +1,38 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
-    <meta name="description" content="Situs resmi Pemerintah Desa Singajaya, Kecamatan Cibalong.">
-    <title>@yield('title', 'Desa Singajaya')</title>
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600,700" rel="stylesheet">
+    <meta name="description" content="Situs resmi Pemerintah {{ $villageProfile->name }}, {{ $villageProfile->district ?: 'Cibalong' }}.">
+    <title>@yield('title', $villageProfile->name)</title>
+    <link rel="icon" type="image/webp" href="{{ asset('images/logo-kabupaten.webp') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    <header class="site-header">
-        <div class="header-inner">
-            <a class="brand" href="{{ route('home') }}" aria-label="Beranda Desa Singajaya">
-                <span class="brand-mark" aria-hidden="true">
-                    <svg viewBox="0 0 48 48" fill="none">
-                        <circle cx="24" cy="24" r="21" fill="#64A33A"/>
-                        <path d="M24 42V21" stroke="#5A3A1D" stroke-width="2"/>
-                        <path d="M23 25C15 24 10 20 8 13c7-1 13 2 15 12Z" fill="#D6E5A4" stroke="#5A3A1D" stroke-width="1.5"/>
-                        <path d="M25 31c7-1 13-5 16-12-8-1-14 3-16 12Z" fill="#AFCF74" stroke="#5A3A1D" stroke-width="1.5"/>
-                        <path d="M24 17c-4-5-4-9-2-13 5 4 6 8 2 13Z" fill="#E9DFA5" stroke="#5A3A1D" stroke-width="1.5"/>
-                    </svg>
+<body class="m-0 bg-white font-[Segoe_UI,Arial,sans-serif] text-[#252c28] antialiased">
+    <header class="fixed inset-x-0 top-0 z-50 h-[72px] bg-[linear-gradient(110deg,#163d2b_0%,#21683d_55%,#2f874c_100%)] shadow-[0_4px_18px_rgba(12,40,25,0.22)] transition-[background,box-shadow] duration-300 max-[640px]:h-16">
+        <div class="mx-auto flex h-full w-[calc(100%-64px)] max-w-[1280px] items-center justify-between px-3 max-[1100px]:w-[calc(100%-40px)] max-[1100px]:px-5 max-[640px]:w-[calc(100%-32px)] max-[640px]:px-0">
+            <a class="inline-flex items-center gap-[9px]" href="{{ route('home') }}" aria-label="Beranda {{ $villageProfile->name }}">
+                <span class="grid h-[52px] w-10 shrink-0 place-items-center max-[640px]:h-10">
+                    <img class="block h-full w-full object-contain" src="{{ asset('images/logo-kabupaten.webp') }}" alt="">
                 </span>
-                <span class="brand-copy">
-                    <strong>Desa Singajaya</strong>
-                    <small>Kabupaten Tasikmalaya</small>
+                <span class="grid leading-[1.05]">
+                    <strong class="text-base font-bold text-white max-[640px]:text-[15px]">{{ $villageProfile->name }}</strong>
+                    <small class="mt-1 text-[10px] text-white/80">{{ $villageProfile->regency ?: 'Kabupaten Tasikmalaya' }}</small>
                 </span>
             </a>
 
-            <button class="menu-toggle" type="button" aria-label="Buka menu" aria-controls="primary-navigation" aria-expanded="false">
-                <span></span><span></span><span></span>
+            <button class="peer relative z-[70] hidden h-10 w-10 flex-col items-center justify-center gap-[5px] rounded-[5px] border border-white/35 bg-white/15 max-[900px]:flex" type="button" data-menu-toggle aria-label="Buka menu" aria-controls="primary-navigation" aria-expanded="false">
+                <span class="h-[1.5px] w-[17px] bg-white"></span><span class="h-[1.5px] w-[17px] bg-white"></span><span class="h-[1.5px] w-[17px] bg-white"></span>
             </button>
 
-            <nav class="site-nav" id="primary-navigation" aria-label="Navigasi utama">
-                <a class="active" href="{{ route('home') }}">Beranda</a>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="profil-menu">
-                        Profil Desa <span class="dropdown-chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="nav-dropdown-menu" id="profil-menu" hidden>
-                        <a href="{{ route('home') }}#sejarah">Sejarah Desa</a>
-                        <a href="{{ route('home') }}#visi-misi">Visi &amp; Misi</a>
-                        <a href="{{ route('home') }}#geografis">Kondisi Geografis</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="pemerintahan-menu">
-                        Pemerintahan <span class="dropdown-chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="nav-dropdown-menu" id="pemerintahan-menu" hidden>
-                        <a href="{{ route('home') }}#struktur-organisasi">Struktur Organisasi</a>
-                        <a href="{{ route('home') }}#perangkat-desa">Perangkat Desa</a>
-                    </div>
-                </div>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="data-desa-menu">
-                        Data Desa <span class="dropdown-chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="nav-dropdown-menu" id="data-desa-menu" hidden>
-                        <a href="{{ route('home') }}#kependudukan">Kependudukan</a>
-                        <a href="{{ route('home') }}#statistik">Statistik</a>
-                    </div>
-                </div>
-
-                <a href="{{ route('home') }}#potensi-desa">Potensi Desa</a>
-
-                <div class="nav-dropdown">
-                    <button class="nav-dropdown-toggle" type="button" aria-expanded="false" aria-controls="informasi-menu">
-                        Informasi <span class="dropdown-chevron" aria-hidden="true"></span>
-                    </button>
-                    <div class="nav-dropdown-menu" id="informasi-menu" hidden>
-                        <a href="{{ route('home') }}#berita">Berita</a>
-                        <a href="{{ route('home') }}#pengumuman">Pengumuman</a>
-                        <a href="{{ route('home') }}#agenda">Agenda</a>
-                    </div>
-                </div>
-
-                <a href="{{ route('home') }}#pelayanan">Pelayanan</a>
+            <nav class="hidden items-center gap-[22px] min-[901px]:flex max-[1100px]:gap-[10px] max-[900px]:absolute max-[900px]:inset-x-0 max-[900px]:top-[72px] max-[900px]:max-h-[calc(100vh-72px)] max-[900px]:hidden max-[900px]:flex-col max-[900px]:items-stretch max-[900px]:gap-0 max-[900px]:overflow-y-auto max-[900px]:border-0 max-[900px]:bg-[linear-gradient(110deg,#163d2b_0%,#21683d_55%,#2f874c_100%)] max-[900px]:px-2 max-[900px]:py-1 max-[900px]:shadow-[0_12px_30px_rgba(27,50,37,0.12)] max-[900px]:peer-aria-expanded:flex max-[640px]:top-[64px] max-[640px]:max-h-[calc(100vh-64px)]" id="primary-navigation" aria-label="Navigasi utama">
+                <a class="{{ request()->routeIs('home') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('home') }}">Beranda</a>
+                <a class="{{ request()->routeIs('profile.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('profile.index') }}">Profil Desa</a>
+                <a class="{{ request()->routeIs('region.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('region.index') }}">Wilayah</a>
+                <a class="{{ request()->routeIs('posts.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('posts.index') }}">Berita</a>
+                <a class="{{ request()->routeIs('gallery.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('gallery.index') }}">Galeri</a>
+                <a class="{{ request()->routeIs('contact.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('contact.index') }}">Kontak</a>
             </nav>
         </div>
     </header>
@@ -88,5 +40,43 @@
     <main>
         @yield('content')
     </main>
+
+    <footer class="bg-[#183d2b] px-5 pt-9 text-white/80 sm:px-8 sm:pt-12">
+        <div class="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-7 pb-7 sm:grid-cols-2 sm:gap-9 md:grid-cols-[1.4fr_.7fr_1fr] md:gap-16 md:pb-9">
+            <div class="sm:col-span-2 md:col-span-1">
+                <a class="inline-flex items-center gap-3" href="{{ route('home') }}">
+                    <img class="h-[54px] w-11 object-contain" src="{{ asset('images/logo-kabupaten.webp') }}" alt="">
+                    <span class="grid gap-[5px]">
+                        <strong class="text-[17px] font-bold text-white">{{ $villageProfile->name }}</strong>
+                        <small class="text-xs text-white/70">Website Resmi Pemerintah Desa</small>
+                    </span>
+                </a>
+                <p class="mt-[18px] max-w-[360px] text-sm leading-[1.7] text-white/70">Media informasi resmi untuk warga dan masyarakat Desa {{ str_replace('Desa ', '', $villageProfile->name) }}.</p>
+            </div>
+
+            <nav class="flex flex-col items-start gap-[11px]" aria-label="Navigasi footer">
+                <h2 class="mt-1 mb-[7px] text-[15px] font-semibold text-white">Jelajahi</h2>
+                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('home') }}">Beranda</a>
+                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('profile.index') }}">Profil Desa</a>
+                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('region.index') }}">Wilayah</a>
+                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('posts.index') }}">Berita</a>
+                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('gallery.index') }}">Galeri</a>
+                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('contact.index') }}">Kontak</a>
+            </nav>
+
+            <div class="flex flex-col items-start gap-[11px]">
+                <h2 class="mt-1 mb-[7px] text-[15px] font-semibold text-white">Wilayah</h2>
+                <p class="m-0 text-[13px] leading-relaxed text-white/70">{{ collect([$villageProfile->district, $villageProfile->regency, $villageProfile->province])->filter()->implode(', ') }}</p>
+                @if ($villageProfile->address)
+                    <p class="m-0 text-[13px] leading-relaxed text-white/70">{{ $villageProfile->address }}</p>
+                @endif
+            </div>
+        </div>
+
+        <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-1 border-t border-white/15 py-4 text-[11px] text-white/60 sm:flex-row sm:items-center sm:justify-between sm:text-xs">
+            <p class="m-0">© {{ now()->year }} Pemerintah {{ $villageProfile->name }}</p>
+            <span>Website Resmi {{ $villageProfile->name }}</span>
+        </div>
+    </footer>
 </body>
 </html>

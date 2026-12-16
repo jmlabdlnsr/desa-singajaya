@@ -72,6 +72,19 @@ Saat ini database lokal menggunakan SQLite (`database/database.sqlite`).
 MySQL dapat digunakan nanti untuk deployment dengan mengatur variabel `DB_*`
 di `.env`; kredensial tidak disimpan di repository.
 
+Untuk mode pengembangan lokal, gunakan:
+
+```bash
+composer run dev
+```
+
+Perintah tersebut menjalankan server Laravel, Vite, queue worker, dan scheduler
+dalam satu proses. Jika hanya ingin menjalankan server Laravel:
+
+```bash
+php artisan serve
+```
+
 ### Membuat Akun Administrator
 
 Seeder tidak membuat akun admin dengan password bawaan. Buat atau reset akun
