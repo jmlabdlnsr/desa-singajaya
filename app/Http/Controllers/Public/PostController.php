@@ -29,7 +29,7 @@ class PostController extends Controller
             ->paginate(9)
             ->withQueryString();
 
-        return view('public.posts.index', compact('posts', 'search'));
+        return view('public.berita.index', compact('posts', 'search'));
     }
 
     public function show(Post $post): View
@@ -42,6 +42,6 @@ class PostController extends Controller
             ->limit(3)
             ->get();
 
-        return view('public.posts.show', compact('post', 'relatedPosts'));
+        return view('public.berita.detail', compact('post', 'relatedPosts'));
     }
 }

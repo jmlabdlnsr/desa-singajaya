@@ -24,7 +24,14 @@ class ExampleTest extends TestCase
             ->assertSee('Peta Lokasi Desa')
             ->assertSee('Peta lokasi sedang dimuat...')
             ->assertDontSee('<iframe', false)
-            ->assertSee('Dummy dulu')
+            ->assertSee('Jalan Raya Karangnunggal No. 73')
+            ->assertSee('(0265) 566274')
+            ->assertSee('desasingajaya9@gmail.com')
+            ->assertSee('Informasi jam pelayanan belum tersedia.')
+            ->assertSee('Wilayah & Kontak')
+            ->assertSee('href="tel:0265566274"', false)
+            ->assertSee('mailto:desasingajaya9@gmail.com', false)
+            ->assertDontSee('Dummy dulu')
             ->assertSee('Belum ada berita terbaru.')
             ->assertDontSee('Pengumuman Terbaru')
             ->assertDontSee('Belum ada pengumuman terbaru.');
@@ -37,14 +44,30 @@ class ExampleTest extends TestCase
         $response
             ->assertOk()
             ->assertSee('Kontak Desa Singajaya')
-            ->assertSee('Alamat kantor, lokasi peta, dan jam pelayanan Desa Singajaya.')
+            ->assertSee('Alamat kantor dan informasi kontak resmi Desa Singajaya.')
             ->assertSee('Alamat Kantor Desa')
             ->assertSee('Jam Pelayanan')
-            ->assertSee('Dummy dulu')
+            ->assertSee('Jalan Raya Karangnunggal No. 73')
+            ->assertSee('(0265) 566274')
+            ->assertSee('desasingajaya9@gmail.com')
+            ->assertSee('Informasi jam pelayanan belum tersedia.')
+            ->assertDontSee('Dummy dulu')
             ->assertSee('Peta Lokasi')
             ->assertSee('https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9')
             ->assertSee('Wilayah Administratif')
             ->assertSee('Kabupaten Tasikmalaya');
+    }
+
+    public function test_region_information_is_only_available_on_the_village_profile_page(): void
+    {
+        $this->get('/wilayah')->assertNotFound();
+
+        $this->get('/profil-desa')
+            ->assertOk()
+            ->assertSee('Wilayah')
+            ->assertSee('Batas Wilayah')
+            ->assertSee('Tarunajaya')
+            ->assertSee('531,26 ha');
     }
 
     public function test_homepage_loads_village_profile_once_per_request(): void

@@ -35,6 +35,16 @@
                     @error('address') <small class="text-[#b35e4e]">{{ $message }}</small> @enderror
                 </div>
                 <div class="grid gap-2">
+                    <label class="text-[13px] font-semibold text-[#47544b]" for="phone">Telepon Kantor Desa</label>
+                    <input class="h-11 w-full rounded-md border border-[#dbe3dc] bg-white px-3 text-[#26352b] focus:border-[#4c8a58] focus:outline-none focus:ring-2 focus:ring-[#4c8a58]/20" id="phone" type="tel" name="phone" value="{{ old('phone', $profile->phone) }}" maxlength="50">
+                    @error('phone') <small class="text-[#b35e4e]">{{ $message }}</small> @enderror
+                </div>
+                <div class="grid gap-2">
+                    <label class="text-[13px] font-semibold text-[#47544b]" for="email">Email Desa</label>
+                    <input class="h-11 w-full rounded-md border border-[#dbe3dc] bg-white px-3 text-[#26352b] focus:border-[#4c8a58] focus:outline-none focus:ring-2 focus:ring-[#4c8a58]/20" id="email" type="email" name="email" value="{{ old('email', $profile->email) }}" maxlength="255">
+                    @error('email') <small class="text-[#b35e4e]">{{ $message }}</small> @enderror
+                </div>
+                <div class="grid gap-2">
                     <label class="text-[13px] font-semibold text-[#47544b]" for="district">Kecamatan</label>
                     <input class="h-11 w-full rounded-md border border-[#dbe3dc] bg-white px-3 text-[#26352b] focus:border-[#4c8a58] focus:outline-none focus:ring-2 focus:ring-[#4c8a58]/20" id="district" type="text" name="district" value="{{ old('district', $profile->district) }}">
                 </div>
@@ -100,7 +110,7 @@
                 </div>
                 <div class="grid gap-2">
                     <label class="text-[13px] font-semibold text-[#47544b]" for="headman_period">Periode Jabatan (tahun)</label>
-                    <input class="h-11 w-full rounded-md border border-[#dbe3dc] bg-white px-3 text-[#26352b] focus:border-[#4c8a58] focus:outline-none focus:ring-2 focus:ring-[#4c8a58]/20" id="headman_period" type="text" name="headman_period" value="{{ old('headman_period', $profile->headman_period) }}" placeholder="Contoh: 2021–2027" maxlength="50">
+                    <input class="h-11 w-full rounded-md border border-[#dbe3dc] bg-white px-3 text-[#26352b] focus:border-[#4c8a58] focus:outline-none focus:ring-2 focus:ring-[#4c8a58]/20" id="headman_period" type="text" name="headman_period" value="{{ old('headman_period', $profile->headman_period) }}" placeholder="Isi jika periode telah dikonfirmasi" maxlength="50">
                     @error('headman_period') <small class="text-[#b35e4e]">{{ $message }}</small> @enderror
                 </div>
                 <div class="col-span-full grid gap-2">

@@ -14,21 +14,10 @@ class VillageProfileController extends Controller
 {
     public function edit(): View
     {
-        $profile = VillageProfile::firstOrCreate(['id' => 1], [
-            'name' => 'Desa Singajaya',
-            'district' => 'Cibalong',
-            'regency' => 'Kabupaten Tasikmalaya',
-            'province' => 'Jawa Barat',
-            'address' => 'Dummy dulu',
-            'map_url' => 'https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9',
-            'service_hours' => 'Dummy dulu',
-            'area_hectares' => 531.26,
-            'hamlet_count' => 5,
-            'population_count' => 5405,
-            'family_count' => 1989,
-            'headman_name' => 'Jamal Abdul Nasir',
-            'headman_period' => '2021–2027',
-        ]);
+        $profile = VillageProfile::firstOrCreate(
+            ['id' => 1],
+            VillageProfile::defaultProfileAttributes(),
+        );
 
         return view('admin.profile.edit', compact('profile'));
     }
@@ -41,6 +30,8 @@ class VillageProfileController extends Controller
             'regency' => ['nullable', 'string', 'max:255'],
             'province' => ['nullable', 'string', 'max:255'],
             'address' => ['nullable', 'string', 'max:255'],
+            'phone' => ['nullable', 'string', 'max:50'],
+            'email' => ['nullable', 'email', 'max:255'],
             'map_url' => ['nullable', 'url', 'max:2048'],
             'service_hours' => ['nullable', 'string', 'max:1000'],
             'area_hectares' => ['required', 'numeric', 'min:0', 'max:99999999.99'],

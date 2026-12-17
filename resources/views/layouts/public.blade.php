@@ -29,6 +29,7 @@
             <nav class="hidden items-center gap-[22px] min-[901px]:flex max-[1100px]:gap-[10px] max-[900px]:absolute max-[900px]:inset-x-0 max-[900px]:top-[72px] max-[900px]:max-h-[calc(100vh-72px)] max-[900px]:hidden max-[900px]:flex-col max-[900px]:items-stretch max-[900px]:gap-0 max-[900px]:overflow-y-auto max-[900px]:border-0 max-[900px]:bg-[linear-gradient(110deg,#163d2b_0%,#21683d_55%,#2f874c_100%)] max-[900px]:px-2 max-[900px]:py-1 max-[900px]:shadow-[0_12px_30px_rgba(27,50,37,0.12)] max-[900px]:peer-aria-expanded:flex max-[640px]:top-[64px] max-[640px]:max-h-[calc(100vh-64px)]" id="primary-navigation" aria-label="Navigasi utama">
                 <a class="{{ request()->routeIs('home') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('home') }}">Beranda</a>
                 <a class="{{ request()->routeIs('profile.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('profile.index') }}">Profil Desa</a>
+                <a class="{{ request()->routeIs('government.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('government.index') }}">Pemerintahan</a>
                 <a class="{{ request()->routeIs('posts.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('posts.index') }}">Berita</a>
                 <a class="{{ request()->routeIs('gallery.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('gallery.index') }}">Galeri</a>
                 <a class="{{ request()->routeIs('contact.*') ? 'after:scale-x-100 max-[900px]:underline max-[900px]:decoration-[#c9f4d2] max-[900px]:decoration-2 max-[900px]:underline-offset-4' : '' }} relative inline-flex min-h-[72px] items-center whitespace-nowrap text-sm font-semibold text-white/90 after:absolute after:inset-x-0 after:bottom-[18px] after:h-0.5 after:scale-x-0 after:rounded-full after:bg-[#c9f4d2] after:transition-transform hover:text-white hover:after:scale-x-100 max-[1100px]:text-[13px] max-[900px]:w-full max-[900px]:min-h-10 max-[900px]:justify-between max-[900px]:px-1 max-[900px]:py-2 max-[900px]:text-sm max-[900px]:after:hidden max-[640px]:py-2" href="{{ route('contact.index') }}">Kontak</a>
@@ -57,24 +58,28 @@
                 <h2 class="mt-1 mb-[7px] text-[15px] font-semibold text-white">Jelajahi</h2>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('home') }}">Beranda</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('profile.index') }}">Profil Desa</a>
-                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('region.index') }}">Wilayah</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('posts.index') }}">Berita</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('gallery.index') }}">Galeri</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('contact.index') }}">Kontak</a>
             </nav>
 
             <div class="flex flex-col items-start gap-[11px]">
-                <h2 class="mt-1 mb-[7px] text-[15px] font-semibold text-white">Wilayah</h2>
+                <h2 class="mt-1 mb-[7px] text-[15px] font-semibold text-white">Wilayah &amp; Kontak</h2>
                 <p class="m-0 text-[13px] leading-relaxed text-white/70">{{ collect([$villageProfile->district, $villageProfile->regency, $villageProfile->province])->filter()->implode(', ') }}</p>
                 @if ($villageProfile->address)
                     <p class="m-0 text-[13px] leading-relaxed text-white/70">{{ $villageProfile->address }}</p>
                 @endif
+                @if ($villageProfile->phone)
+                    <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="tel:{{ preg_replace('/\D+/', '', $villageProfile->phone) }}">Telepon: {{ $villageProfile->phone }}</a>
+                @endif
+                @if ($villageProfile->email)
+                    <a class="break-all text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="mailto:{{ $villageProfile->email }}">Email: {{ $villageProfile->email }}</a>
+                @endif
             </div>
         </div>
 
-        <div class="mx-auto flex w-full max-w-[1280px] flex-col gap-1 border-t border-white/15 py-4 text-[11px] text-white/60 sm:flex-row sm:items-center sm:justify-between sm:text-xs">
+        <div class="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-1 border-t border-white/15 py-4 text-center text-[11px] text-white/60 sm:flex-row sm:justify-center sm:text-xs">
             <p class="m-0">© {{ now()->year }} Pemerintah {{ $villageProfile->name }}</p>
-            <span>Website Resmi {{ $villageProfile->name }}</span>
         </div>
     </footer>
 </body>

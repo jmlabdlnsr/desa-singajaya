@@ -16,12 +16,8 @@
         <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Akun Publik</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $totalPublicAccounts }}</strong></article>
         <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Total Berita</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $totalPosts }}</strong></article>
         <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Berita Terpublikasi</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $publishedPosts }}</strong></article>
-        <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Total Pengumuman</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $totalAnnouncements }}</strong></article>
-        <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Pengumuman Terpublikasi</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $publishedAnnouncements }}</strong></article>
         <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Total Foto Galeri</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $totalGalleryItems }}</strong></article>
         <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Foto Terpublikasi</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $publishedGalleryItems }}</strong></article>
-        <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Total Agenda</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $totalAgendas }}</strong></article>
-        <article class="grid rounded-lg border border-[#e2e8e3] bg-white p-5"><span class="text-[13px] text-[#7e8981]">Agenda Terpublikasi</span><strong class="mt-2 text-[30px] text-[#397244]">{{ $publishedAgendas }}</strong></article>
     </section>
 
     <section class="rounded-lg border border-[#e2e8e3] bg-white">

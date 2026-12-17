@@ -76,7 +76,7 @@
             </div>
         </section>
 
-        <section class="flex min-h-[100svh] w-full items-center bg-white px-8 py-[clamp(3rem,8vh,6rem)] max-[640px]:px-4 max-[640px]:py-[clamp(2rem,7vh,3rem)]" aria-labelledby="headman-welcome-title">
+        <section class="flex w-full items-center bg-white px-8 py-12 max-[640px]:px-4 max-[640px]:py-8" aria-labelledby="headman-welcome-title">
             <div class="mx-auto grid min-h-[380px] w-full max-w-[1240px] grid-cols-[minmax(280px,390px)_1fr] items-stretch gap-12 overflow-hidden rounded-[18px] border border-[#e8eee9] bg-white shadow-[0_12px_36px_rgba(35,72,56,0.06)] max-[760px]:grid-cols-1 max-[760px]:gap-0 max-[640px]:rounded-[14px]">
                 <div class="relative grid min-h-[380px] place-items-center overflow-hidden bg-[linear-gradient(145deg,#e8f2e9,#c8dfca)] text-[#78a87c] max-[760px]:min-h-[300px] max-[760px]:max-h-[360px] max-[640px]:min-h-[260px] max-[640px]:max-h-[320px]">
                     @if ($profile->headman_photo)
@@ -88,7 +88,7 @@
                         </svg>
                     @endif
                     <div class="absolute inset-x-0 bottom-0 grid gap-[5px] bg-[linear-gradient(0deg,rgba(14,35,22,0.88),rgba(14,35,22,0))] px-6 pb-[22px] pt-[54px] text-white [text-shadow:0_1px_5px_rgba(0,0,0,0.35)]">
-                        <div class="block text-[21px] leading-[1.25]">{{ $profile->headman_name ?: 'Jamal Abdul Nasir' }}</div>
+                        <div class="block text-[21px] leading-[1.25]">{{ $profile->headman_name ?: 'Daden Alek Solihin' }}</div>
                         <div class="block text-[13px] leading-[1.4]">
                             {{ $profile->headman_position ?: 'Kepala Desa ' . str_replace('Desa ', '', $profile->name) }}@if ($profile->headman_period) · {{ $profile->headman_period }}@endif
                         </div>
@@ -132,7 +132,9 @@
                                 @endif
                             </article>
                         @empty
-                            <p class="col-span-full m-0 rounded-lg border border-dashed border-[#dce5dc] bg-white p-5 text-sm text-[#7e8981]">Belum ada berita terbaru.</p>
+                            <div class="col-span-full grid min-h-[240px] place-items-center rounded-lg border border-dashed border-[#dce5dc] bg-white">
+                                <p class="m-0 p-5 text-center text-sm text-[#7e8981]">Belum ada berita terbaru.</p>
+                            </div>
                         @endforelse
                     </div>
                 </div>
@@ -147,11 +149,27 @@
                     <div class="grid grid-cols-2 gap-5 max-[480px]:grid-cols-1 max-[480px]:gap-3">
                         <div>
                             <h3 class="mb-1 mt-0 text-sm font-semibold text-[#315a3b]">Alamat</h3>
-                            <p class="m-0 text-sm leading-relaxed text-[#59645d]">{{ $profile->address ?: 'Dummy dulu' }}</p>
+                            <p class="m-0 text-sm leading-relaxed text-[#59645d]">{{ $profile->address ?: 'Alamat kantor belum tersedia.' }}</p>
                         </div>
                         <div>
                             <h3 class="mb-1 mt-0 text-sm font-semibold text-[#315a3b]">Jam Pelayanan</h3>
-                            <p class="m-0 whitespace-pre-line text-sm leading-relaxed text-[#59645d]">{{ $profile->service_hours ?: 'Dummy dulu' }}</p>
+                            <p class="m-0 whitespace-pre-line text-sm leading-relaxed text-[#59645d]">{{ $profile->service_hours ?: 'Informasi jam pelayanan belum tersedia.' }}</p>
+                        </div>
+                        <div>
+                            <h3 class="mb-1 mt-0 text-sm font-semibold text-[#315a3b]">Telepon</h3>
+                            @if ($profile->phone)
+                                <a class="text-sm text-[#397a48] hover:text-[#2e663c]" href="tel:{{ preg_replace('/\D+/', '', $profile->phone) }}">{{ $profile->phone }}</a>
+                            @else
+                                <p class="m-0 text-sm text-[#59645d]">Telepon belum tersedia.</p>
+                            @endif
+                        </div>
+                        <div>
+                            <h3 class="mb-1 mt-0 text-sm font-semibold text-[#315a3b]">Email</h3>
+                            @if ($profile->email)
+                                <a class="break-all text-sm text-[#397a48] hover:text-[#2e663c]" href="mailto:{{ $profile->email }}">{{ $profile->email }}</a>
+                            @else
+                                <p class="m-0 text-sm text-[#59645d]">Email belum tersedia.</p>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -169,9 +187,9 @@
                             <a class="text-sm font-semibold text-[#397a48] hover:text-[#2e663c]" href="{{ $profile->map_url }}" target="_blank" rel="noopener noreferrer">Buka Google Maps</a>
                         </div>
                         <div
-                            class="grid h-[400px] place-items-center rounded-lg bg-[#edf5ee] p-6 text-center max-[640px]:h-[280px]"
+                            class="grid h-[400px] place-items-center overflow-hidden rounded-lg bg-[#edf5ee] text-center max-[640px]:h-[280px]"
                             data-map-container
-                            data-map-src="https://www.google.com/maps?q=Kantor+Desa+Singajaya,+Raya+Cibalong+No.45,+Singajaya,+Kec.+Cibalong,+Kabupaten+Tasikmalaya,+Jawa+Barat+46185&amp;output=embed">
+                            data-map-src="https://www.google.com/maps?q={{ urlencode($profile->address ?: 'Desa Singajaya, Kecamatan Cibalong, Kabupaten Tasikmalaya') }}&amp;output=embed">
                             <p class="m-0 text-sm text-[#59645d]" role="status">Peta lokasi sedang dimuat...</p>
                         </div>
                     </div>

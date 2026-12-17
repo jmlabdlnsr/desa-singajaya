@@ -27,7 +27,7 @@
 
     <section class="mx-auto w-[calc(100%-96px)] max-w-[1280px] py-12 max-[1100px]:w-[calc(100%-40px)] max-[800px]:py-10 max-[640px]:w-[calc(100%-32px)]">
         <div class="grid grid-cols-[230px_minmax(0,1fr)] items-start gap-7 max-[900px]:grid-cols-1 max-[640px]:gap-5">
-            <aside class="sticky top-[calc(50vh_-_150px)] z-20 self-start overflow-hidden rounded-xl border border-[#e2e8e3] bg-white shadow-[0_8px_24px_rgba(35,72,56,0.06)] max-[900px]:top-16 max-[640px]:shadow-[0_4px_14px_rgba(35,72,56,0.08)]">
+            <aside class="sticky top-[calc(50vh_-_150px)] z-20 self-start overflow-hidden rounded-xl border border-[#e2e8e3] bg-white shadow-[0_8px_24px_rgba(35,72,56,0.06)] max-[900px]:hidden">
                 <div class="flex items-center gap-2.5 bg-[#176238] px-4 py-3.5 text-sm font-semibold text-white">
                     <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <path d="M19.5 4.5c-7.5 0-13 3.6-13 9.1a5.9 5.9 0 0 0 5.9 5.9c5.5 0 7.1-7.5 7.1-15Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>

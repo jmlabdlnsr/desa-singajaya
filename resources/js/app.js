@@ -50,7 +50,7 @@ if (mapContainer) {
         }
 
         const map = document.createElement('iframe');
-        map.className = 'h-[400px] w-full rounded-lg border-0 max-[640px]:h-[280px]';
+        map.className = 'block h-full w-full border-0';
         map.src = source;
         map.title = 'Peta lokasi Desa Singajaya';
         map.loading = 'lazy';
@@ -117,4 +117,59 @@ if (profileNavigation) {
 
         sections.forEach((section) => observer.observe(section));
     }
+}
+
+const copyButtons = document.querySelectorAll('[data-copy-text]');
+
+if (copyButtons.length > 0) {
+    const copyTextFallback = (text) => {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const copied = document.execCommand('copy');
+        document.body.removeChild(textarea);
+
+        return copied;
+    };
+
+    copyButtons.forEach((button) => {
+        let resetTimer = null;
+
+        button.addEventListener('click', async () => {
+            const text = button.dataset.copyText;
+            const label = button.querySelector('[data-copy-label]');
+
+            if (!text) {
+                return;
+            }
+
+            let copied = false;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                try {
+                    await navigator.clipboard.writeText(text);
+                    copied = true;
+                } catch {
+                    copied = copyTextFallback(text);
+                }
+            } else {
+                copied = copyTextFallback(text);
+            }
+
+            if (copied && label) {
+                const defaultLabel = button.dataset.defaultLabel || label.textContent;
+                button.dataset.defaultLabel = defaultLabel;
+                label.textContent = 'Tersalin';
+
+                window.clearTimeout(resetTimer);
+                resetTimer = window.setTimeout(() => {
+                    label.textContent = defaultLabel;
+                }, 2000);
+            }
+        });
+    });
 }

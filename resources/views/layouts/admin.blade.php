@@ -19,9 +19,7 @@
         <nav class="grid gap-1.5 max-[800px]:grid-cols-2" aria-label="Menu administrasi">
             <a class="{{ request()->routeIs('admin.dashboard') ? 'bg-[#edf5ee] text-[#397244]' : 'text-[#667269] hover:bg-[#edf5ee] hover:text-[#397244]' }} rounded-md px-3 py-[11px] text-sm" href="{{ route('admin.dashboard') }}">Dashboard</a>
             <a class="{{ request()->routeIs('admin.posts.*') ? 'bg-[#edf5ee] text-[#397244]' : 'text-[#667269] hover:bg-[#edf5ee] hover:text-[#397244]' }} rounded-md px-3 py-[11px] text-sm" href="{{ route('admin.posts.index') }}">Berita</a>
-            <a class="{{ request()->routeIs('admin.announcements.*') ? 'bg-[#edf5ee] text-[#397244]' : 'text-[#667269] hover:bg-[#edf5ee] hover:text-[#397244]' }} rounded-md px-3 py-[11px] text-sm" href="{{ route('admin.announcements.index') }}">Pengumuman</a>
             <a class="{{ request()->routeIs('admin.gallery.*') ? 'bg-[#edf5ee] text-[#397244]' : 'text-[#667269] hover:bg-[#edf5ee] hover:text-[#397244]' }} rounded-md px-3 py-[11px] text-sm" href="{{ route('admin.gallery.index') }}">Galeri</a>
-            <a class="{{ request()->routeIs('admin.agendas.*') ? 'bg-[#edf5ee] text-[#397244]' : 'text-[#667269] hover:bg-[#edf5ee] hover:text-[#397244]' }} rounded-md px-3 py-[11px] text-sm" href="{{ route('admin.agendas.index') }}">Agenda</a>
             <a class="{{ request()->routeIs('admin.profile.*') ? 'bg-[#edf5ee] text-[#397244]' : 'text-[#667269] hover:bg-[#edf5ee] hover:text-[#397244]' }} rounded-md px-3 py-[11px] text-sm" href="{{ route('admin.profile.edit') }}">Profil Desa</a>
             <a class="{{ request()->routeIs('admin.users.*') ? 'bg-[#edf5ee] text-[#397244]' : 'text-[#667269] hover:bg-[#edf5ee] hover:text-[#397244]' }} rounded-md px-3 py-[11px] text-sm" href="{{ route('admin.users.index') }}">Pengguna</a>
         </nav>

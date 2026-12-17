@@ -4,9 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use App\Models\Post;
-use App\Models\Announcement;
 use App\Models\GalleryItem;
-use App\Models\Agenda;
 use App\Models\VillageProfile;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -179,27 +177,6 @@ class AdminTest extends TestCase
             ->assertDontSee('Gotong Royong Warga');
     }
 
-    public function test_admin_can_create_and_publish_announcement_without_a_public_page(): void
-    {
-        $admin = User::factory()->create(['role' => 'admin']);
-
-        $this->actingAs($admin)
-            ->post('/admin/announcements', [
-                'title' => 'Pemberitahuan Musyawarah Desa',
-                'excerpt' => 'Musyawarah akan dilaksanakan Sabtu pagi.',
-                'content' => 'Seluruh warga diundang hadir dalam musyawarah desa.',
-                'status' => 'published',
-            ])
-            ->assertRedirect('/admin/announcements');
-
-        $announcement = Announcement::where('slug', 'pemberitahuan-musyawarah-desa')->firstOrFail();
-
-        $this->assertSame($admin->id, $announcement->author_id);
-        $this->assertSame('published', $announcement->status);
-        $this->assertNotNull($announcement->published_at);
-        $this->assertDatabaseHas('announcements', ['slug' => 'pemberitahuan-musyawarah-desa']);
-    }
-
     public function test_announcement_public_pages_are_unavailable(): void
     {
         $this->get('/pengumuman')->assertNotFound();
@@ -250,32 +227,22 @@ class AdminTest extends TestCase
             ->assertDontSee('Foto Draf');
     }
 
-    public function test_admin_can_create_and_publish_agenda_without_a_public_page(): void
-    {
-        $admin = User::factory()->create(['role' => 'admin']);
-
-        $this->actingAs($admin)
-            ->post('/admin/agendas', [
-                'title' => 'Musyawarah Perencanaan Desa',
-                'description' => 'Pembahasan rencana pembangunan desa.',
-                'location' => 'Balai Desa',
-                'starts_at' => '2027-01-15 09:00',
-                'ends_at' => '2027-01-15 12:00',
-                'status' => 'published',
-            ])
-            ->assertRedirect('/admin/agendas');
-
-        $agenda = Agenda::where('slug', 'musyawarah-perencanaan-desa')->firstOrFail();
-
-        $this->assertSame($admin->id, $agenda->author_id);
-        $this->assertSame('published', $agenda->status);
-        $this->assertDatabaseHas('agendas', ['slug' => 'musyawarah-perencanaan-desa']);
-    }
-
     public function test_agenda_public_pages_are_unavailable(): void
     {
         $this->get('/agenda')->assertNotFound();
         $this->get('/agenda/musyawarah')->assertNotFound();
+    }
+
+    public function test_agenda_and_announcement_admin_pages_are_unavailable(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($admin)
+            ->get('/admin/agendas')
+            ->assertNotFound();
+
+        $this->get('/admin/announcements')
+            ->assertNotFound();
     }
 
     public function test_homepage_shows_latest_published_news_and_hides_drafts(): void
@@ -297,14 +264,6 @@ class AdminTest extends TestCase
             'content' => 'Draf tidak tampil.',
             'status' => 'draft',
         ]);
-        Announcement::create([
-            'author_id' => $admin->id,
-            'title' => 'Pengumuman Ringkasan',
-            'slug' => 'pengumuman-ringkasan',
-            'content' => 'Pengumuman yang tampil di beranda.',
-            'status' => 'published',
-            'published_at' => now(),
-        ]);
         GalleryItem::create([
             'author_id' => $admin->id,
             'title' => 'Foto Ringkasan',
@@ -312,14 +271,6 @@ class AdminTest extends TestCase
             'is_published' => true,
             'sort_order' => 1,
         ]);
-        Agenda::create([
-            'author_id' => $admin->id,
-            'title' => 'Agenda Ringkasan',
-            'slug' => 'agenda-ringkasan',
-            'starts_at' => now()->addDay(),
-            'status' => 'published',
-        ]);
-
         $this->get('/')
             ->assertOk()
             ->assertSee('Selamat Datang di')
@@ -330,8 +281,8 @@ class AdminTest extends TestCase
             ->assertSee('Wilujeng Sumping, Warga Desa Singajaya')
             ->assertSee('Assalamu’alaikum warahmatullahi wabarakatuh.')
             ->assertSee('Luas Wilayah')
-            ->assertSee('Jamal Abdul Nasir')
-            ->assertSee('Kepala Desa Singajaya · 2021–2027')
+            ->assertSee('Daden Alek Solihin')
+            ->assertSee('Kepala Desa Singajaya')
             ->assertSeeInOrder([
                 'Wilujeng Sumping, Warga Desa Singajaya',
                 'Berita Terbaru',
@@ -340,8 +291,6 @@ class AdminTest extends TestCase
             ->assertSee('Jelajahi')
             ->assertSee('Wilayah')
             ->assertDontSee('Pengumuman Terbaru')
-            ->assertDontSee('Pengumuman Ringkasan')
-            ->assertDontSee('Agenda Ringkasan')
             ->assertDontSee('Foto Ringkasan')
             ->assertDontSee('Berita Draf Rahasia');
 
@@ -356,12 +305,6 @@ class AdminTest extends TestCase
             ->assertOk()
             ->assertSee('Foto Ringkasan')
             ->assertSee('Dokumentasi kegiatan dan keindahan Desa Singajaya.');
-        $this->get('/wilayah')
-            ->assertOk()
-            ->assertSee('Wilayah Administratif')
-            ->assertSee('± 531,26 ha')
-            ->assertSee('5.405 jiwa')
-            ->assertSee('1.989 KK');
         $this->get('/profil-desa')
             ->assertOk()
             ->assertSee('Mengenal lebih dekat Desa Singajaya.')
@@ -388,6 +331,8 @@ class AdminTest extends TestCase
                 'regency' => 'Kabupaten Tasikmalaya',
                 'province' => 'Jawa Barat',
                 'address' => 'Kantor Desa Singajaya',
+                'phone' => '(0265) 566274',
+                'email' => 'desasingajaya9@gmail.com',
                 'map_url' => 'https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9',
                 'service_hours' => "Senin-Jumat\n08.00-15.00",
                 'area_hectares' => '531.26',
@@ -405,6 +350,8 @@ class AdminTest extends TestCase
         $this->assertDatabaseHas('village_profiles', [
             'name' => 'Desa Harmoni',
             'address' => 'Kantor Desa Singajaya',
+            'phone' => '(0265) 566274',
+            'email' => 'desasingajaya9@gmail.com',
             'map_url' => 'https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9',
             'service_hours' => "Senin-Jumat\n08.00-15.00",
             'area_hectares' => 531.26,
@@ -424,15 +371,17 @@ class AdminTest extends TestCase
             ->assertSee('Visi Desa Singajaya')
             ->assertDontSee('Visi 2027')
             ->assertSee('Potensi Unggulan')
-            ->assertSee('Salah satu hasil alam lokal yang menjadi potensi unggulan desa.')
-            ->assertSee('Olahan pangan yang menjadi salah satu potensi usaha masyarakat.')
-            ->assertSee('Bagian dari kekayaan budaya masyarakat Desa Singajaya.')
+            ->assertSee('Hasil bumi unggulan yang banyak dihasilkan di Desa Singajaya.')
+            ->assertSee('Diproduksi warga dan dijual secara mandiri.')
+            ->assertSee('Kesenian yang menjadi bagian dari budaya Desa Singajaya.')
             ->assertDontSee('Identitas Desa')
             ->assertDontSee('Desa mandiri dan sejahtera.');
 
         $this->get('/kontak')
             ->assertOk()
             ->assertSee('Kantor Desa Singajaya')
+            ->assertSee('(0265) 566274')
+            ->assertSee('desasingajaya9@gmail.com')
             ->assertSee('Senin-Jumat')
             ->assertSee('08.00-15.00')
             ->assertSee('https://maps.app.goo.gl/G6mfGfeVgJM3dWrJ9');
@@ -447,12 +396,6 @@ class AdminTest extends TestCase
             ->assertSee('5.405 jiwa')
             ->assertSee('1.989 KK');
 
-        $this->get('/wilayah')
-            ->assertOk()
-            ->assertSee('Informasi wilayah administratif dan data Desa Harmoni.')
-            ->assertSee('Wilayah Administratif')
-            ->assertSee('± 531,26 ha')
-            ->assertSee('5.405 jiwa');
     }
 
     public function test_admin_can_save_headman_greeting_and_photo_for_homepage(): void

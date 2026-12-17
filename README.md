@@ -1,135 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Website Desa Singajaya
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website profil dan layanan informasi Desa Singajaya. Aplikasi dibuat dengan
+Laravel 13, PHP 8.3+, SQLite/MySQL, Vite, dan Tailwind CSS 4.
 
-## About Laravel
+## Menjalankan di komputer lokal
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+1. Salin `.env.example` menjadi `.env`, lalu sesuaikan konfigurasi database.
+2. Siapkan dependency dan database:
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+   ```bash
+   composer install
+   php artisan key:generate
+   php artisan migrate
+   npm install
+   ```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+   Untuk SQLite, pastikan file `database/database.sqlite` tersedia.
+3. Jalankan aplikasi:
 
-## Struktur Proyek
+   ```bash
+   composer run dev
+   ```
 
-```text
-Masyarakat                         Perangkat desa
-    │                                   │
-    ▼                                   ▼
-Website publik                    Dashboard admin
-resources/views/public/           resources/views/admin/
-    └───────────────┬───────────────────┘
-                    ▼
-             Aplikasi Laravel
-       routes / controllers / middleware
-                    │
-                    ▼
-            Models dan migrations
-                    │
-                    ▼
-           Database aplikasi
-```
+   Perintah ini menjalankan server Laravel, queue listener, dan Vite.
+   Buka alamat yang ditampilkan oleh `php artisan serve` (biasanya
+   `http://127.0.0.1:8000`).
 
-```text
-app/
-└── Http/
-    ├── Controllers/
-    │   ├── Admin/       # Dashboard dan pengelolaan akun admin
-    │   ├── Public/      # Halaman yang dapat diakses publik
-    │   └── AuthController.php
-    └── Middleware/      # Proteksi role admin
+### Akun administrator
 
-resources/
-└── views/
-    ├── layouts/         # Layout bersama untuk publik dan admin
-    ├── public/          # Halaman publik
-    ├── admin/           # Dashboard dan halaman pengelolaan admin
-    └── auth/            # Halaman autentikasi
-
-routes/
-└── web.php
-
-database/
-├── migrations/
-├── factories/
-└── seeders/
-```
-
-Modul konten seperti berita dan galeri belum dibuat; tambahkan controller,
-model, migration, dan view di area yang sesuai saat fiturnya mulai dikerjakan.
-Saat ini database lokal menggunakan SQLite (`database/database.sqlite`).
-MySQL dapat digunakan nanti untuk deployment dengan mengatur variabel `DB_*`
-di `.env`; kredensial tidak disimpan di repository.
-
-Untuk mode pengembangan lokal, gunakan:
-
-```bash
-composer run dev
-```
-
-Perintah tersebut menjalankan server Laravel, Vite, queue worker, dan scheduler
-dalam satu proses. Jika hanya ingin menjalankan server Laravel:
-
-```bash
-php artisan serve
-```
-
-### Membuat Akun Administrator
-
-Seeder tidak membuat akun admin dengan password bawaan. Buat atau reset akun
-administrator secara interaktif dengan:
+Buat atau reset akun administrator melalui:
 
 ```bash
 php artisan admin:create
 ```
 
-Password dimasukkan tanpa ditampilkan dan wajib dikonfirmasi serta memiliki
-panjang minimal 12 karakter. Gunakan password acak yang unik; jangan membagikan
-atau menyimpan password di repository.
+Masukkan nama dan email saat diminta. Password tidak ditampilkan dan harus
+minimal 12 karakter. Jangan menyimpan password atau file `.env` di repository.
 
-## Learning Laravel
+## Fitur saat ini
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Halaman publik
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Beranda dengan sambutan kepala desa, ringkasan informasi, dan peta lokasi.
+- Berita: daftar berita dan halaman detail.
+- Galeri: daftar foto, pencarian, dan pagination.
+- Profil Desa: sejarah, visi-misi, wilayah, demografi, potensi, serta sarana dan
+  prasarana.
+- Kontak dengan alamat, telepon, email, dan tautan peta.
+- Navigasi bagian Profil Desa disembunyikan saat lebar layar 900 px atau kurang.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### Area administrator
 
-## Agentic Development
+Masuk melalui `/login`. Akun dengan hak administrator dapat mengelola pengguna,
+berita, galeri, dan data profil desa. Halaman admin berada di `/admin`.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Agenda dan pengumuman tidak ditampilkan di navigasi atau route saat ini.
+Struktur data lama untuk modul tersebut masih dipertahankan di database; hapus
+setelah dipastikan tidak ada data yang perlu disimpan.
+
+## Sumber dan kelengkapan data
+
+Data profil desa diperbarui berdasarkan dokumen **Profil Desa Singajaya 2026**.
+Jam pelayanan tidak dicantumkan dalam dokumen tersebut dan dibiarkan kosong
+agar informasi tidak dikarang. Konten berita dan foto galeri perlu diisi dengan
+bahan resmi melalui dashboard administrator.
+
+## Validasi
+
+Jalankan tes backend:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Bangun aset frontend untuk produksi:
 
-## Contributing
+```bash
+npm run build
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Catatan progres
 
-## Code of Conduct
+Catatan terbaru diletakkan di atas. Tambahkan entri baru di bagian ini setiap
+ada fitur, perbaikan, atau pekerjaan lanjutan agar progres proyek tetap tercatat.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### 17 Desember 2026
 
-## Security Vulnerabilities
+- Menyesuaikan navigasi bagian Profil Desa agar tidak berpindah ke atas pada
+  layout satu kolom; navigasi disembunyikan pada layar 900 px atau lebih kecil.
+- Memperbarui README agar sesuai dengan fitur dan cara menjalankan aplikasi.
+- Validasi terakhir: tes halaman profil lulus (4 tes, 40 assertions), build Vite
+  berhasil, dan `git diff --check` bersih.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 16 Desember 2026
 
-## License
+- Memasukkan data profil, kontak, statistik, visi-misi, dan wilayah dari dokumen
+  profil desa 2026.
+- Menambahkan pencarian galeri dan memperbarui informasi kontak di footer.
+- Menghapus halaman Wilayah terpisah; informasi wilayah tersedia di Profil Desa.
+- Menonaktifkan halaman dan menu Agenda/Pengumuman, tanpa menghapus struktur
+  data lama.
+- Merapikan halaman publik dan memperbaiki tampilan peta, berita kosong, serta
+  jarak bagian sambutan di beranda.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Struktur utama
+
+```text
+app/Http/Controllers/   Controller publik dan administrator
+app/Models/             Model Eloquent
+database/migrations/    Perubahan skema database
+resources/views/        Halaman publik dan administrator
+routes/web.php          Route aplikasi
+tests/                  Tes fitur dan unit
+```
+
+## Pekerjaan lanjutan
+
+- Masukkan berita dan foto galeri resmi melalui dashboard.
+- Konfirmasi jam pelayanan dan informasi profil yang masih kosong dengan
+  pemerintah desa.
+- Uji tampilan pada perangkat ponsel dan desktop sebelum deployment.
+- Tinjau migrasi dan tabel Agenda/Pengumuman lama sebelum menghapusnya.
