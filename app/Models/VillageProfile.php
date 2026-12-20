@@ -5,9 +5,54 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['name', 'district', 'regency', 'province', 'address', 'phone', 'email', 'map_url', 'service_hours', 'history', 'vision', 'mission', 'geography', 'potential', 'area_hectares', 'hamlet_count', 'population_count', 'family_count', 'headman_name', 'headman_position', 'headman_period', 'headman_greeting', 'headman_photo'])]
+#[Fillable(['name', 'district', 'regency', 'province', 'address', 'phone', 'email', 'map_url', 'service_hours', 'history', 'vision', 'mission', 'geography', 'potential', 'potentials', 'area_hectares', 'hamlet_count', 'population_count', 'family_count', 'headman_name', 'headman_position', 'headman_period', 'headman_greeting', 'headman_photo', 'hero_background', 'secretary', 'secretariat_officials', 'technical_officials', 'hamlet_heads'])]
 class VillageProfile extends Model
 {
+    protected function casts(): array
+    {
+        return [
+            'secretary' => 'array',
+            'secretariat_officials' => 'array',
+            'technical_officials' => 'array',
+            'hamlet_heads' => 'array',
+            'potentials' => 'array',
+        ];
+    }
+
+    public static function defaultGovernmentOfficials(): array
+    {
+        return [
+            'secretary' => [
+                'position' => 'Sekretaris Desa',
+                'name' => 'Jajang Suhendar, A.Md',
+            ],
+            'secretariat_officials' => [
+                ['position' => 'Kaur Keuangan', 'name' => 'Tuti Ruhaeti'],
+                ['position' => 'Staf Keuangan', 'name' => 'Seni Pratiwi'],
+                ['position' => 'Kaur Perencanaan', 'name' => 'Alvi Mukti Maulana'],
+                ['position' => 'Kaur Umum Penata Usaha', 'name' => 'Nurlela'],
+            ],
+            'technical_officials' => [
+                [
+                    'position' => 'Kasi Pemerintahan',
+                    'name' => 'Gesdian',
+                    'supporting_officials' => [
+                        ['position' => 'Operator Desa', 'name' => 'Pranama F Fatwa'],
+                    ],
+                ],
+                ['position' => 'Kasi Kesejahteraan', 'name' => 'Samsudin', 'supporting_officials' => []],
+                ['position' => 'Kasi Pelayanan', 'name' => 'Dodi Rohendi, SE', 'supporting_officials' => []],
+            ],
+            'hamlet_heads' => [
+                ['position' => 'Kadus Tarunajaya', 'name' => 'Ayi Shofiana'],
+                ['position' => 'Kadus Parungjaya', 'name' => 'Ekawati'],
+                ['position' => 'Kadus Gempol', 'name' => 'Eli Sutanto'],
+                ['position' => 'Kadus Singalancap', 'name' => 'Neni'],
+                ['position' => 'Kadus Sindanghurip', 'name' => 'Ani Nuraini'],
+            ],
+        ];
+    }
+
     public static function defaultProfileAttributes(): array
     {
         return [
@@ -37,6 +82,23 @@ class VillageProfile extends Model
                 'Produksi opak: diproduksi warga dan dijual secara mandiri.',
                 'Kesenian: Degung dan Sisingaan.',
             ]),
+            'potentials' => [
+                [
+                    'name' => 'Buah manggis',
+                    'description' => 'hasil bumi unggulan yang banyak dihasilkan di Desa Singajaya.',
+                    'image' => null,
+                ],
+                [
+                    'name' => 'Produksi opak',
+                    'description' => 'diproduksi warga dan dijual secara mandiri.',
+                    'image' => null,
+                ],
+                [
+                    'name' => 'Kesenian',
+                    'description' => 'Degung dan Sisingaan.',
+                    'image' => null,
+                ],
+            ],
             'area_hectares' => 531.26,
             'hamlet_count' => 5,
             'population_count' => 5405,
@@ -44,6 +106,8 @@ class VillageProfile extends Model
             'headman_name' => 'Daden Alek Solihin',
             'headman_position' => 'Kepala Desa Singajaya',
             'headman_period' => null,
+            'hero_background' => null,
+            ...self::defaultGovernmentOfficials(),
         ];
     }
 

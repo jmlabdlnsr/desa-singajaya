@@ -38,6 +38,14 @@ return [
             'report' => false,
         ],
 
+        'livewire-temp' => [
+            'driver' => 'local',
+            'root' => sys_get_temp_dir().DIRECTORY_SEPARATOR.'desa-singajaya-livewire-tmp',
+            'serve' => false,
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

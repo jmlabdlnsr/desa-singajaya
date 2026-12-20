@@ -10,8 +10,10 @@ class VillageProfileController extends Controller
 {
     public function index(): View
     {
+        $profile = $this->profile();
+
         return view('public.profil.index', [
-            'profile' => $this->profile(),
+            'profile' => $profile,
             'foundingYear' => 1980,
             'originVillage' => 'Desa Parung',
             'hamlets' => [
@@ -21,41 +23,15 @@ class VillageProfileController extends Controller
                 'Singalancap',
                 'Sindanghurip',
             ],
-            'boundaries' => [
-                ['direction' => 'Utara', 'description' => 'Desa Sirnajaya, Kecamatan Sukaraja'],
-                ['direction' => 'Timur', 'description' => 'Desa Ciwarak, Kecamatan Jatiwaras'],
-                ['direction' => 'Selatan', 'description' => 'Desa Cibalong, Kecamatan Cibalong'],
-                ['direction' => 'Barat', 'description' => 'Desa Barumekar, Kecamatan Parungponteng'],
-            ],
-            'vision' => 'Mewujudkan masyarakat yang kreatif dan inovatif sehingga menjadikan masyarakat maju dan mandiri di tahun 2027.',
-            'missions' => [
-                'Meningkatkan pelayanan publik kepada masyarakat Desa Singajaya yang cepat, tepat, dan benar sesuai peraturan yang berlaku.',
-                'Meningkatkan profesionalisme dan wawasan Aparatur Pemerintah Desa.',
-                'Meningkatkan kesadaran semua lapisan masyarakat akan pentingnya kebersamaan dan kerja sama melalui budaya gotong royong.',
-                'Menggali potensi sumber daya alam guna mendukung pembangunan yang selaras, berkesinambungan, dan berwawasan lingkungan.',
-                'Meningkatkan kualitas pendidikan madrasah diniyah untuk membentuk generasi muda yang berakhlakul karimah.',
-                'Memeratakan program pembangunan fisik maupun nonfisik di wilayah Desa Singajaya.',
-                'Menumbuhkembangkan BUMDes Karya Mukti sebagai penunjang perekonomian perdesaan.',
-            ],
-            'potentials' => [
-                [
-                    'name' => 'Buah manggis',
-                    'description' => 'Hasil bumi unggulan yang banyak dihasilkan di Desa Singajaya.',
-                ],
-                [
-                    'name' => 'Produksi opak',
-                    'description' => 'Diproduksi warga dan dijual secara mandiri.',
-                ],
-                [
-                    'name' => 'Kesenian Degung dan Sisingaan',
-                    'description' => 'Kesenian yang menjadi bagian dari budaya Desa Singajaya.',
-                ],
-            ],
+            'history' => $profile->history,
+            'vision' => $profile->vision,
+            'missions' => $this->missions($profile->mission),
+            'potentials' => $this->potentials($profile->potentials, $profile->potential),
             'populationByGender' => [
                 ['label' => 'Laki-laki', 'count' => 2762],
                 ['label' => 'Perempuan', 'count' => 2643],
             ],
-            'topography' => 'Wilayah Desa Singajaya berupa dataran rendah dengan bentangan sawah dan perkebunan serta kontur datar dan berbukit.',
+            'geography' => $profile->geography,
             'distances' => [
                 ['place' => 'Ibu kota kecamatan', 'distance' => '2 km', 'duration' => '5 menit'],
                 ['place' => 'Ibu kota kabupaten', 'distance' => '25 km', 'duration' => '45 menit'],
@@ -105,5 +81,62 @@ class VillageProfileController extends Controller
             ['id' => 1],
             VillageProfile::defaultProfileAttributes(),
         );
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function lines(?string $content): array
+    {
+        return collect(preg_split('/\R/u', $content ?? '') ?: [])
+            ->map(fn (string $line): string => trim($line))
+            ->filter()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function missions(?string $content): array
+    {
+        return collect($this->lines($content))
+            ->map(fn (string $line): string => trim(preg_replace('/^\d+[\.)]\s*/u', '', $line) ?? $line))
+            ->filter()
+            ->values()
+            ->all();
+    }
+
+    /**
+     * @return array<int, array{name: string, description: string}>
+     */
+    private function potentials(?array $potentials, ?string $legacyContent): array
+    {
+        if ($potentials !== null) {
+            return collect($potentials)
+                ->filter(fn (mixed $potential): bool => is_array($potential))
+                ->map(fn (array $potential): array => [
+                    'name' => trim($potential['name'] ?? ''),
+                    'description' => trim($potential['description'] ?? ''),
+                    'image' => $potential['image'] ?? null,
+                ])
+                ->filter(fn (array $potential): bool => $potential['name'] !== '')
+                ->values()
+                ->all();
+        }
+
+        return collect($this->lines($legacyContent))
+            ->map(function (string $line): array {
+                [$name, $description] = array_pad(explode(':', $line, 2), 2, '');
+
+                return [
+                    'name' => trim(preg_replace('/^\d+[\.)]\s*/u', '', $name) ?? $name),
+                    'description' => trim($description),
+                    'image' => null,
+                ];
+            })
+            ->filter(fn (array $potential): bool => $potential['name'] !== '')
+            ->values()
+            ->all();
     }
 }

@@ -4,7 +4,7 @@
 
 @section('content')
         <section class="relative h-[clamp(500px,calc(100svh-120px),820px)] overflow-hidden bg-[#87969a] max-[640px]:h-[100svh] max-[640px]:min-h-[560px]" aria-labelledby="hero-title">
-            <img class="absolute inset-0 z-0 h-full w-full object-cover object-bottom max-[640px]:object-[58%_center]" src="{{ asset('images/hero-singajaya.jpg') }}" alt="Pemandangan sawah Desa Singajaya">
+            <img class="absolute inset-0 z-0 h-full w-full object-cover object-center max-[640px]:object-[58%_center]" src="{{ $profile->hero_background ? asset('storage/' . $profile->hero_background) : asset('images/kantor-desa-singajaya.webp') }}" alt="Gambar latar {{ $profile->name }}" fetchpriority="high">
             <div class="absolute inset-0 z-[1] bg-[linear-gradient(90deg,rgba(18,75,39,0.9)_0%,rgba(24,101,48,0.62)_40%,rgba(31,105,50,0.2)_76%,rgba(31,105,50,0)_100%),linear-gradient(0deg,rgba(15,48,28,0.2),transparent_58%)]"></div>
             <div class="relative z-[2] mx-auto flex h-full w-[calc(100%-96px)] max-w-[1280px] translate-y-4 flex-col items-start justify-center pb-5 text-white max-[1100px]:w-[calc(100%-40px)] max-[640px]:w-[calc(100%-32px)] max-[640px]:-translate-y-20">
                 <div class="mb-5 flex h-10 w-fit items-center gap-1.5 rounded-[18px] border border-white/40 bg-[rgba(26,54,63,0.42)] px-4 pl-3 text-[clamp(11px,0.9vw,13px)] shadow-[inset_0_0_12px_rgba(255,255,255,0.08)] max-[640px]:h-9 max-[640px]:px-3">
@@ -18,6 +18,7 @@
                 <div class="flex gap-3 max-[640px]:gap-2">
                     <a class="inline-flex h-11 w-[150px] items-center justify-center rounded-md bg-[#56a052] text-[clamp(12px,0.82vw,13px)] font-semibold text-white transition-colors hover:bg-[#438746] max-[640px]:w-[min(150px,calc((100vw-64px)/2))]" href="{{ route('posts.index') }}">Lihat berita</a>
                     <a class="inline-flex h-11 w-40 items-center justify-center gap-[5px] rounded-md border border-white/25 bg-[rgba(27,38,42,0.78)] text-[clamp(12px,0.82vw,13px)] font-semibold text-white max-[640px]:w-[min(160px,calc((100vw-64px)/2))]" href="{{ route('profile.index') }}">Profil desa</a>
+                </div>
             </div>
         </section>
 
@@ -87,7 +88,7 @@
                             <path d="M25 145c4-34 25-53 55-53s51 19 55 53" fill="currentColor"/>
                         </svg>
                     @endif
-                    <div class="absolute inset-x-0 bottom-0 grid gap-[5px] bg-[linear-gradient(0deg,rgba(14,35,22,0.88),rgba(14,35,22,0))] px-6 pb-[22px] pt-[54px] text-white [text-shadow:0_1px_5px_rgba(0,0,0,0.35)]">
+                    <div class="absolute inset-x-0 bottom-0 grid gap-[5px] bg-[linear-gradient(0deg,rgba(14,35,22,0.72)_0%,rgba(14,35,22,0.3)_55%,rgba(14,35,22,0)_100%)] px-6 pb-[22px] pt-[54px] text-white [text-shadow:0_1px_5px_rgba(0,0,0,0.35)]">
                         <div class="block text-[21px] leading-[1.25]">{{ $profile->headman_name ?: 'Daden Alek Solihin' }}</div>
                         <div class="block text-[13px] leading-[1.4]">
                             {{ $profile->headman_position ?: 'Kepala Desa ' . str_replace('Desa ', '', $profile->name) }}@if ($profile->headman_period) · {{ $profile->headman_period }}@endif
@@ -95,10 +96,9 @@
                     </div>
                 </div>
                 <div class="self-center py-[42px] pr-12 max-[760px]:p-8 max-[640px]:px-[22px] max-[640px]:pb-7 max-[640px]:pt-[26px]">
-                    <span class="mb-[14px] inline-block text-[13px] font-bold uppercase tracking-[.08em] text-[#4c8a58] max-[640px]:mb-2.5 max-[640px]:text-[11px]">Sambutan Kepala Desa</span>
-                    <h2 class="m-0 text-[clamp(24px,2.4vw,32px)] leading-[1.2] text-[#263d2d] max-[640px]:text-2xl" id="headman-welcome-title">Wilujeng Sumping, Warga Desa Singajaya</h2>
+                    <h2 class="m-0 text-[clamp(24px,2.4vw,32px)] font-semibold leading-[1.2] text-[#263d2d] max-[640px]:text-2xl" id="headman-welcome-title">Sambutan Kepala Desa</h2>
                     @if ($profile->headman_greeting)
-                        <p class="mb-[26px] mt-4 max-w-[650px] text-base leading-[1.8] text-[#59645d] max-[640px]:mb-5 max-[640px]:text-sm max-[640px]:leading-[1.7]">{{ $profile->headman_greeting }}</p>
+                        <p class="mb-[26px] mt-4 max-w-[650px] whitespace-pre-line text-base leading-[1.8] text-[#59645d] max-[640px]:mb-5 max-[640px]:text-sm max-[640px]:leading-[1.7]">{{ $profile->headman_greeting }}</p>
                     @else
                         <p class="mb-2 mt-5 text-[15px] font-semibold text-[#59645d] max-[640px]:mt-4 max-[640px]:text-sm">Assalamu’alaikum warahmatullahi wabarakatuh.</p>
                         <p class="mb-[26px] mt-0 max-w-[650px] text-base leading-[1.8] text-[#59645d] max-[640px]:mb-5 max-[640px]:text-sm max-[640px]:leading-[1.7]">Selamat datang di situs resmi {{ $profile->name }}. Mari menjaga kebersamaan dan bergotong royong mewujudkan desa yang maju, sejahtera, dan nyaman bagi seluruh warga.</p>
@@ -121,7 +121,7 @@
                     <a class="text-sm font-semibold text-[#397a48] hover:text-[#2e663c] max-[640px]:text-xs" href="{{ route('posts.index') }}">Lihat semua</a>
                 </header>
 
-                <section aria-labelledby="latest-news-title">
+                <div>
                     <div class="grid grid-cols-3 gap-3 max-[800px]:grid-cols-1">
                         @forelse ($latestPosts as $post)
                             <article class="rounded-lg border border-[#e2e8e3] bg-white p-4 transition-colors hover:border-[#b8d2bb]">

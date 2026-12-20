@@ -37,7 +37,7 @@
             <div class="grid grid-cols-3 gap-6 max-[800px]:grid-cols-1">
                 @forelse ($galleryItems as $galleryItem)
                     <article class="overflow-hidden rounded-lg border border-[#e2e8e3] bg-white">
-                        <img class="h-[200px] w-full object-cover" src="{{ asset('storage/' . $galleryItem->image) }}" alt="{{ $galleryItem->title }}">
+                        <img class="h-[200px] w-full object-cover" src="{{ asset('storage/' . $galleryItem->image) }}" alt="{{ $galleryItem->title }}" loading="lazy" decoding="async">
                         <div class="grid gap-2 p-[18px]">
                             <h2 class="m-0 text-lg text-[#26352b]">{{ $galleryItem->title }}</h2>
                             @if ($galleryItem->description)

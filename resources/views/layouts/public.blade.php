@@ -58,6 +58,7 @@
                 <h2 class="mt-1 mb-[7px] text-[15px] font-semibold text-white">Jelajahi</h2>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('home') }}">Beranda</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('profile.index') }}">Profil Desa</a>
+                <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('government.index') }}">Pemerintahan</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('posts.index') }}">Berita</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('gallery.index') }}">Galeri</a>
                 <a class="text-[13px] leading-relaxed text-white/70 transition-colors hover:text-white" href="{{ route('contact.index') }}">Kontak</a>

@@ -1,0 +1,131 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.fi-topbar {
+    @apply bg-linear-to-r from-[#163d2b] via-[#21683d] to-[#2f874c] text-white shadow-lg;
+}
+
+.fi-topbar .fi-logo,
+.fi-topbar .fi-icon-btn,
+.fi-topbar .fi-user-menu-trigger,
+.fi-topbar .fi-topbar-item-label {
+    @apply text-white;
+}
+
+.fi-topbar .fi-icon-btn:hover,
+.fi-topbar .fi-user-menu-trigger:hover,
+.fi-topbar .fi-topbar-item-btn:hover {
+    @apply bg-white/15 text-white;
+}
+
+.fi-sidebar {
+    @apply bg-linear-to-b from-[#163d2b] via-[#21683d] to-[#2f874c] text-white shadow-lg;
+}
+
+.fi-body-has-topbar .fi-sidebar-header {
+    @apply bg-transparent ring-0;
+}
+
+.fi-sidebar-header-controls {
+    @apply after:border-white/20;
+}
+
+.fi-sidebar .fi-logo,
+.fi-sidebar .fi-icon-btn {
+    @apply text-white;
+}
+
+.fi-sidebar .fi-icon-btn:hover {
+    @apply bg-white/15 text-white;
+}
+
+.fi-sidebar .fi-brand-lockup-name {
+    @apply text-white;
+}
+
+.fi-sidebar .fi-brand-lockup-region {
+    @apply text-white/80;
+}
+
+.fi-sidebar .fi-sidebar-group-label {
+    @apply text-white/75;
+}
+
+.fi-sidebar .fi-sidebar-group-btn .fi-icon,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn .fi-icon,
+.fi-sidebar .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-database-notifications-btn > .fi-icon,
+.fi-sidebar .fi-user-menu-trigger .fi-icon {
+    @apply text-white/75;
+}
+
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn:hover,
+.fi-sidebar .fi-sidebar-group-dropdown-trigger-btn:focus-visible,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-sidebar .fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible,
+.fi-sidebar .fi-sidebar-database-notifications-btn:hover,
+.fi-sidebar .fi-sidebar-database-notifications-btn:focus-visible,
+.fi-sidebar .fi-user-menu-trigger:hover {
+    @apply bg-white/10;
+}
+
+.fi-sidebar .fi-sidebar-item-label,
+.fi-sidebar .fi-sidebar-database-notifications-btn > .fi-sidebar-database-notifications-btn-label,
+.fi-sidebar .fi-user-menu-trigger .fi-user-menu-trigger-text {
+    @apply text-white;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    @apply bg-white/20;
+}
+
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-icon,
+.fi-sidebar .fi-sidebar-item.fi-active > .fi-sidebar-item-btn > .fi-sidebar-item-label {
+    @apply text-white;
+}
+
+.fi-sidebar .fi-sidebar-item-grouped-border-part {
+    @apply bg-white/50;
+}
+
+.fi-sidebar .fi-sidebar-footer {
+    @apply border-white/20;
+}
+
+.fi-brand-lockup {
+    @apply flex h-full items-center gap-[9px];
+}
+
+.fi-brand-lockup-logo {
+    @apply block h-full w-10 shrink-0 object-contain;
+}
+
+.fi-brand-lockup-copy {
+    @apply grid leading-[1.05];
+}
+
+.fi-brand-lockup-name {
+    @apply text-base font-bold text-white;
+}
+
+.fi-brand-lockup-region {
+    @apply mt-1 text-[10px] text-white/80;
+}
+
+.fi-simple-layout .fi-brand-lockup-name {
+    @apply text-[#163d2b];
+}
+
+.fi-simple-layout .fi-brand-lockup-region {
+    @apply text-[#667269];
+}
+
+.fi-ta-header-toolbar > div:nth-child(2) {
+    @apply min-w-0 flex-1;
+}
+
+.fi-ta-header-toolbar .fi-ta-search-field {
+    @apply min-w-0 flex-1;
+}

@@ -89,12 +89,8 @@
                                 <div class="grid grid-cols-[0.9fr_1.1fr] items-start gap-6 max-[700px]:grid-cols-1">
                                     <img class="h-[280px] w-full rounded-xl object-cover max-[700px]:h-[220px]" src="{{ asset('images/hero-singajaya.jpg') }}" alt="Pemandangan Desa Singajaya">
                                     <div>
-                                        <p class="mt-0 leading-[1.8] text-[#47544b]">
-                                            {{ $profile->name }} merupakan salah satu desa di Kecamatan {{ $profile->district }}, {{ $profile->regency }}, Provinsi {{ $profile->province }}.
-                                        </p>
-                                        <p class="mb-0 leading-[1.8] text-[#47544b]">
-                                            Desa ini berdiri pada tahun {{ $foundingYear }} sebagai hasil pemekaran dari {{ $originVillage }}.
-                                            Semangat kebersamaan dan gotong royong menjadi bagian penting dalam kehidupan masyarakat.
+                                        <p class="mb-0 whitespace-pre-line leading-[1.8] text-[#47544b]">
+                                            {{ $history ?: 'Informasi sejarah desa belum tersedia.' }}
                                         </p>
                                         <div class="mt-5 grid grid-cols-2 gap-3">
                                             <div class="rounded-lg bg-[#f3f7f3] p-3">
@@ -109,18 +105,34 @@
                                     </div>
                                 </div>
                                 <div class="mt-6">
-                                    <h3 class="mb-3 mt-0 text-base font-semibold text-[#26352b]">Potensi Unggulan</h3>
-                                    <div class="grid grid-cols-3 gap-3 max-[700px]:grid-cols-1">
-                                        @foreach ($potentials as $potential)
-                                            <article class="overflow-hidden rounded-xl border border-[#e2e8e3] bg-white">
-                                                <img class="h-36 w-full object-cover" src="{{ asset('images/hero-singajaya.jpg') }}" alt="Pemandangan Desa Singajaya" loading="lazy" decoding="async">
-                                                <div class="p-4">
-                                                    <h4 class="mb-2 mt-0 text-sm font-semibold text-[#176238]">{{ $potential['name'] }}</h4>
-                                                    <p class="mb-0 text-sm leading-relaxed text-[#59645d]">{{ $potential['description'] }}</p>
-                                                </div>
-                                            </article>
-                                        @endforeach
-                                    </div>
+                                    @if (count($potentials))
+                                        <h3 class="mb-3 mt-0 text-base font-semibold text-[#26352b]">Potensi Unggulan</h3>
+                                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                                            @foreach ($potentials as $potential)
+                                                <article class="potential-card group overflow-hidden rounded-xl border border-[#e2e8e3] bg-white shadow-[0_6px_18px_rgba(35,72,56,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b8d2bb] hover:shadow-[0_10px_24px_rgba(35,72,56,0.1)]">
+                                                    <div class="relative h-32 overflow-hidden bg-[#e8f2e9]">
+                                                        <img
+                                                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                                            src="{{ filled($potential['image']) ? \Illuminate\Support\Facades\Storage::disk('public')->url($potential['image']) : asset('images/hero-singajaya.jpg') }}"
+                                                            alt="{{ filled($potential['image']) ? 'Foto '.$potential['name'] : 'Pemandangan Desa Singajaya' }}"
+                                                            loading="lazy"
+                                                            decoding="async"
+                                                        >
+                                                        <div class="absolute inset-0 bg-gradient-to-t from-[#123c27]/80 via-[#123c27]/5 to-transparent"></div>
+                                                        <span class="absolute left-3 top-3 rounded-full border border-white/50 bg-white/90 px-2 py-0.5 text-[10px] font-semibold text-[#176238]">
+                                                            Potensi Desa
+                                                        </span>
+                                                        <h4 class="absolute bottom-3 left-3 right-3 m-0 text-base font-semibold leading-snug text-white drop-shadow">{{ $potential['name'] }}</h4>
+                                                    </div>
+                                                    <div class="p-3">
+                                                        @if ($potential['description'])
+                                                            <p class="mb-0 text-sm leading-relaxed text-[#59645d]">{{ $potential['description'] }}</p>
+                                                        @endif
+                                                    </div>
+                                                </article>
+                                            @endforeach
+                                        </div>
+                                    @endif
                                 </div>
                                 @break
 
@@ -128,43 +140,34 @@
                                 <div class="grid grid-cols-[0.8fr_1.2fr] gap-5 max-[700px]:grid-cols-1">
                                     <div class="flex min-h-[220px] flex-col justify-center rounded-xl bg-[#17432a] p-6 text-white">
                                         <span class="text-xs font-bold uppercase tracking-[.12em] text-white/70">Visi Desa Singajaya</span>
-                                        <blockquote class="mb-0 mt-4 border-l-2 border-[#9bc99d] pl-4 text-lg leading-[1.75]">{{ $vision }}</blockquote>
+                                        <blockquote class="mb-0 mt-4 whitespace-pre-line border-l-2 border-[#9bc99d] pl-4 text-lg leading-[1.75]">{{ $vision ?: 'Visi desa belum tersedia.' }}</blockquote>
                                     </div>
                                     <div class="rounded-xl bg-[#f6f8f6] p-6">
                                         <h3 class="mb-4 mt-0 text-lg font-semibold text-[#26352b]">Misi Desa</h3>
                                         <ol class="m-0 grid list-none gap-3 p-0">
-                                            @foreach ($missions as $mission)
+                                            @forelse ($missions as $mission)
                                                 <li class="flex items-start gap-3">
                                                     <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#e5f0e6] text-xs font-bold text-[#397244]">{{ $loop->iteration }}</span>
                                                     <span class="pt-0.5 leading-relaxed text-[#59645d]">{{ $mission }}</span>
                                                 </li>
-                                            @endforeach
+                                            @empty
+                                                <li class="text-sm text-[#7a8490]">Misi desa belum tersedia.</li>
+                                            @endforelse
                                         </ol>
                                     </div>
                                 </div>
                                 @break
 
                             @case('geografi')
-                                <div class="grid grid-cols-2 gap-4 max-[600px]:grid-cols-1">
+                                <div class="grid grid-cols-[minmax(180px,0.7fr)_minmax(0,1.3fr)] gap-4 max-[600px]:grid-cols-1">
                                     <div class="rounded-xl bg-[#f3f7f3] p-5">
                                         <span class="text-xs font-semibold uppercase tracking-wide text-[#7a8490]">Luas Wilayah</span>
                                         <strong class="mt-2 block text-2xl text-[#17432a]">{{ $profile->formattedAreaHectares() }} ha</strong>
                                     </div>
                                     <div class="rounded-xl bg-[#f3f7f3] p-5">
-                                        <span class="text-xs font-semibold uppercase tracking-wide text-[#7a8490]">Topografi</span>
-                                        <p class="mb-0 mt-2 leading-relaxed text-[#47544b]">{{ $topography }}</p>
+                                        <span class="text-xs font-semibold uppercase tracking-wide text-[#7a8490]">Gambaran Geografis dan Batas Wilayah</span>
+                                        <p class="mb-0 mt-2 whitespace-pre-line leading-relaxed text-[#47544b]">{{ $geography ?: 'Informasi geografis belum tersedia.' }}</p>
                                     </div>
-                                </div>
-                                <div class="mt-6">
-                                    <h3 class="mb-3 mt-0 text-base font-semibold text-[#26352b]">Batas Wilayah</h3>
-                                    <dl class="m-0 grid grid-cols-2 gap-3 max-[600px]:grid-cols-1">
-                                        @foreach ($boundaries as $boundary)
-                                            <div class="rounded-lg border border-[#e2e8e3] p-3">
-                                                <dt class="text-xs font-semibold uppercase tracking-wide text-[#7a8490]">Sebelah {{ $boundary['direction'] }}</dt>
-                                                <dd class="mb-0 mt-1.5 leading-relaxed text-[#315a3b]">{{ $boundary['description'] }}</dd>
-                                            </div>
-                                        @endforeach
-                                    </dl>
                                 </div>
                                 <div class="mt-6 grid grid-cols-[1fr_1fr] gap-6 max-[600px]:grid-cols-1">
                                     <div>

@@ -23,7 +23,7 @@
         :subtitle="'Alamat kantor dan informasi kontak resmi ' . $villageProfile->name . '.'"
     />
 
-    <section class="mx-auto w-[calc(100%-96px)] max-w-[1280px] py-14 max-[1100px]:w-[calc(100%-40px)] max-[800px]:py-10 max-[640px]:w-[calc(100%-32px)]">
+    <section class="mx-auto w-[calc(100%-96px)] max-w-[1280px] py-14 font-[Segoe_UI,Arial,sans-serif] max-[1100px]:w-[calc(100%-40px)] max-[800px]:py-10 max-[640px]:w-[calc(100%-32px)]">
         <div class="grid grid-cols-12 items-stretch gap-6 max-[960px]:grid-cols-1">
             {{-- Kolom Kiri: Kartu Utama Kantor Desa --}}
             <aside class="relative col-span-5 flex flex-col justify-between overflow-hidden rounded-2xl bg-[linear-gradient(155deg,#163d2b_0%,#1b5835_55%,#21683d_100%)] p-7 text-white shadow-[0_16px_38px_rgba(19,53,35,0.16)] max-[960px]:col-span-full max-[640px]:p-5">
@@ -135,7 +135,6 @@
             {{-- Kolom Kanan: Saluran Kontak & Peta Lokasi --}}
             <div class="col-span-7 flex flex-col gap-6 max-[960px]:col-span-full">
                 <div class="grid grid-cols-2 gap-5 max-[640px]:grid-cols-1">
-                    {{-- Kartu Telepon --}}
                     <article class="flex flex-col justify-between rounded-2xl border border-[#e2e8e3] bg-white p-6 shadow-[0_8px_24px_rgba(35,72,56,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b8d2bb] max-[640px]:p-5">
                         <div>
                             <div class="flex items-center gap-3.5">
@@ -145,7 +144,6 @@
                                     </svg>
                                 </span>
                                 <div>
-                                    <span class="block text-[11px] font-bold uppercase tracking-[.08em] text-[#4c8a58]">Sambungan Telepon</span>
                                     <h2 class="m-0 text-base font-bold text-[#26352b]">Telepon Kantor Desa</h2>
                                 </div>
                             </div>
@@ -179,7 +177,6 @@
                         @endif
                     </article>
 
-                    {{-- Kartu Email --}}
                     <article class="flex flex-col justify-between rounded-2xl border border-[#e2e8e3] bg-white p-6 shadow-[0_8px_24px_rgba(35,72,56,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-[#b8d2bb] max-[640px]:p-5">
                         <div>
                             <div class="flex items-center gap-3.5">
@@ -190,7 +187,6 @@
                                     </svg>
                                 </span>
                                 <div>
-                                    <span class="block text-[11px] font-bold uppercase tracking-[.08em] text-[#4c8a58]">Surat Elektronik</span>
                                     <h2 class="m-0 text-base font-bold text-[#26352b]">Email Desa</h2>
                                 </div>
                             </div>
@@ -278,64 +274,5 @@
             </div>
         </div>
 
-        {{-- Bagian Tautan Cepat Informasi Terkait --}}
-        <div class="mt-8 rounded-2xl border border-[#e2e8e3] bg-[#f7faf7] p-7 max-[640px]:p-5">
-            <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                    <span class="block text-xs font-bold uppercase tracking-[.08em] text-[#4c8a58]">Jelajahi Portal Desa</span>
-                    <h2 class="mb-0 mt-1 text-xl font-bold text-[#26352b]">Informasi Terkait {{ $villageProfile->name }}</h2>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-3 gap-4 max-[800px]:grid-cols-1">
-                <a class="group flex items-start gap-3.5 rounded-xl border border-[#e2e8e3] bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#397a48] hover:shadow-[0_8px_20px_rgba(35,72,56,0.06)]" href="{{ route('profile.index') }}">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#effaf2] text-[#16763a] transition-colors group-hover:bg-[#176238] group-hover:text-white" aria-hidden="true">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-                            <path d="M19.5 4.5c-7.5 0-13 3.6-13 9.1a5.9 5.9 0 0 0 5.9 5.9c5.5 0 7.1-7.5 7.1-15Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                            <path d="M4.5 20c2.6-4 5.5-6.7 9.7-9.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <strong class="text-sm font-bold text-[#26352b] group-hover:text-[#176238]">Profil &amp; Wilayah Desa</strong>
-                            <span class="text-sm text-[#4c8a58] transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
-                        </div>
-                        <p class="mb-0 mt-1 text-xs leading-relaxed text-[#667269]">Sejarah, visi misi, demografi, dan batas wilayah desa.</p>
-                    </div>
-                </a>
-
-                <a class="group flex items-start gap-3.5 rounded-xl border border-[#e2e8e3] bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#397a48] hover:shadow-[0_8px_20px_rgba(35,72,56,0.06)]" href="{{ route('government.index') }}">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#effaf2] text-[#16763a] transition-colors group-hover:bg-[#176238] group-hover:text-white" aria-hidden="true">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-                            <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="1.8"/>
-                            <path d="M3.5 20v-1.5a5.5 5.5 0 0 1 11 0V20M16 5.5a3 3 0 0 1 0 5.8M17 14a4 4 0 0 1 3.5 4v2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <strong class="text-sm font-bold text-[#26352b] group-hover:text-[#176238]">Pemerintahan Desa</strong>
-                            <span class="text-sm text-[#4c8a58] transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
-                        </div>
-                        <p class="mb-0 mt-1 text-xs leading-relaxed text-[#667269]">Susunan perangkat desa dan struktur organisasi resmi.</p>
-                    </div>
-                </a>
-
-                <a class="group flex items-start gap-3.5 rounded-xl border border-[#e2e8e3] bg-white p-4 transition duration-200 hover:-translate-y-0.5 hover:border-[#397a48] hover:shadow-[0_8px_20px_rgba(35,72,56,0.06)]" href="{{ route('posts.index') }}">
-                    <span class="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-[#effaf2] text-[#16763a] transition-colors group-hover:bg-[#176238] group-hover:text-white" aria-hidden="true">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
-                            <path d="M4 5h16a1 1 0 0 1 1 1v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.8"/>
-                            <path d="M7 9h10M7 13h6M7 17h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
-                    </span>
-                    <div class="min-w-0 flex-1">
-                        <div class="flex items-center justify-between gap-2">
-                            <strong class="text-sm font-bold text-[#26352b] group-hover:text-[#176238]">Berita &amp; Kegiatan</strong>
-                            <span class="text-sm text-[#4c8a58] transition-transform group-hover:translate-x-0.5" aria-hidden="true">→</span>
-                        </div>
-                        <p class="mb-0 mt-1 text-xs leading-relaxed text-[#667269]">Kabar terbaru dan agenda kegiatan warga desa.</p>
-                    </div>
-                </a>
-            </div>
-        </div>
     </section>
 @endsection

@@ -2,9 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\GalleryItem;
+use App\Models\Post;
+use App\Models\User;
 use App\Models\VillageProfile;
-use Illuminate\Support\ServiceProvider;
+use App\Observers\ActivityObserver;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -21,7 +25,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::composer(['layouts.public', 'layouts.admin', 'public.*'], function ($view) {
+        Post::observe(ActivityObserver::class);
+        GalleryItem::observe(ActivityObserver::class);
+        User::observe(ActivityObserver::class);
+        VillageProfile::observe(ActivityObserver::class);
+
+        View::composer(['layouts.public', 'public.*'], function ($view) {
             $profile = request()->attributes->get('villageProfile');
 
             if (! ($profile instanceof VillageProfile)) {

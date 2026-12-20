@@ -15,6 +15,18 @@ class VillageGovernmentController extends Controller
             VillageProfile::defaultProfileAttributes(),
         );
 
-        return view('public.pemerintahan.index', compact('profile'));
+        $defaults = VillageProfile::defaultGovernmentOfficials();
+        $secretary = $profile->secretary ?: $defaults['secretary'];
+        $secretariatOfficials = $profile->secretariat_officials ?? $defaults['secretariat_officials'];
+        $technicalOfficials = $profile->technical_officials ?? $defaults['technical_officials'];
+        $hamletHeads = $profile->hamlet_heads ?? $defaults['hamlet_heads'];
+
+        return view('public.pemerintahan.index', compact(
+            'profile',
+            'secretary',
+            'secretariatOfficials',
+            'technicalOfficials',
+            'hamletHeads',
+        ));
     }
 }

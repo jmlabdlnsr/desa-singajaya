@@ -16,7 +16,7 @@
     <x-public.page-heading
         title="Pemerintahan Desa"
         :breadcrumbs="$breadcrumbs"
-        :subtitle="'Informasi pimpinan Pemerintah Desa ' . $villageName . '.'"
+        :subtitle="'Informasi struktur organisasi dan perangkat Desa ' . $villageName . '.'"
     />
 
     <section class="mx-auto w-[calc(100%-96px)] max-w-[1280px] py-16 max-[1100px]:w-[calc(100%-40px)] max-[800px]:py-10 max-[640px]:w-[calc(100%-32px)]">
@@ -64,11 +64,11 @@
                                 </div>
                             </header>
                             <div class="grid gap-3">
-                                @include('public.pemerintahan.partials.official-card', ['position' => 'Sekretaris Desa'])
+                                @include('public.pemerintahan.partials.official-card', $secretary)
                                 <div class="ml-4 grid gap-2 border-l border-[#b8d0bb] pl-3">
-                                    @include('public.pemerintahan.partials.official-card', ['position' => 'Kaur Tata Usaha dan Umum'])
-                                    @include('public.pemerintahan.partials.official-card', ['position' => 'Kaur Keuangan'])
-                                    @include('public.pemerintahan.partials.official-card', ['position' => 'Kaur Perencanaan'])
+                                    @foreach ($secretariatOfficials as $official)
+                                        @include('public.pemerintahan.partials.official-card', $official)
+                                    @endforeach
                                 </div>
                             </div>
                         </div>
@@ -85,9 +85,16 @@
                                 </div>
                             </header>
                             <div class="grid gap-2">
-                                @include('public.pemerintahan.partials.official-card', ['position' => 'Kasi Pemerintahan'])
-                                @include('public.pemerintahan.partials.official-card', ['position' => 'Kasi Kesejahteraan'])
-                                @include('public.pemerintahan.partials.official-card', ['position' => 'Kasi Pelayanan'])
+                                @foreach ($technicalOfficials as $official)
+                                    <div class="grid gap-2">
+                                        @include('public.pemerintahan.partials.official-card', $official)
+                                        @foreach ($official['supporting_officials'] ?? $official['supportingOfficials'] ?? [] as $supportingOfficial)
+                                            <div class="ml-4 border-l border-[#b8d0bb] pl-3">
+                                                @include('public.pemerintahan.partials.official-card', $supportingOfficial)
+                                            </div>
+                                        @endforeach
+                                    </div>
+                                @endforeach
                             </div>
                         </div>
                     </section>
@@ -103,9 +110,9 @@
                                 </div>
                             </header>
                             <div class="grid gap-2">
-                                @include('public.pemerintahan.partials.official-card', ['position' => 'Kepala Dusun I'])
-                                @include('public.pemerintahan.partials.official-card', ['position' => 'Kepala Dusun II'])
-                                @include('public.pemerintahan.partials.official-card', ['position' => 'Kepala Dusun III'])
+                                @foreach ($hamletHeads as $official)
+                                    @include('public.pemerintahan.partials.official-card', $official)
+                                @endforeach
                             </div>
                         </div>
                     </section>
